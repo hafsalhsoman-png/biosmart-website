@@ -4,12 +4,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contact us — BioSMART</title>
 <meta name="description" content="Ask for a BioSMART demo, a price or help connecting your fingerprint terminals.">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=3">
 </head>
 <body>
 <div class="top"><div class="wrap"><nav>
   <a class="logo" href="index.html">bio<b>smart</b></a>
-  <a class="l" href="index.html#features">Features</a><a class="l" href="index.html#terminals">Terminals</a><a class="l" href="index.html#reports">Reports</a><a class="l" href="index.html#plans">Plans</a><a class="l" href="index.html#faq">FAQ</a><a class="l keep" href="contact.html">Contact us</a>
+  <a class="l" href="index.html#features">Features</a><a class="l" href="index.html#terminals">Terminals</a><a class="l" href="index.html#reports">Reports</a><a class="l" href="index.html#plans">Plans</a><a class="l" href="index.html#custom">Custom</a><a class="l" href="index.html#faq">FAQ</a><a class="l keep" href="contact.html">Contact us</a>
   <a class="btn p" data-download href="https://github.com/hafsalhsoman-png/biosmart-releases/releases/latest">Download</a>
 </nav></div></div>
 
@@ -27,6 +27,9 @@
         <label>Company<input name="company" maxlength="100" autocomplete="organization"></label>
         <label>Email *<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
         <label>Phone *<input type="tel" name="phone" required maxlength="30" autocomplete="tel"></label>
+        <label class="full">I need
+          <select name="need"><option value="Demo">A demo</option><option value="Price">A price</option><option value="Custom solution">A custom solution</option><option value="Support">Support</option></select>
+        </label>
         <label class="full">Number of fingerprint terminals
           <select name="terminals"><option>1 or 2</option><option>3 to 5</option><option>6 to 10</option><option>More than 10</option><option>Not sure yet</option></select>
         </label>
@@ -46,6 +49,8 @@
 <script>
   const form = document.getElementById('contactForm');
   const message = document.getElementById('formMessage');
+  // The "Tell us your requirement" button arrives with the choice already made.
+  if (new URLSearchParams(location.search).get('need') === 'custom') form.elements.need.value = 'Custom solution';
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const button = form.querySelector('button');
