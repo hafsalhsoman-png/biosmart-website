@@ -79,6 +79,19 @@ footer{background:#111827;color:#9aa4b8;padding:36px 0;font-size:14px}
 footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 footer .logo{color:#fff;font-size:20px}
 
+/* terminal brand cards */
+.brand{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.head{padding:22px 24px 18px;border-top:5px solid var(--g)}
+.head .name{font-size:28px;font-weight:800;letter-spacing:-.5px}
+.head .kind{color:var(--mut);font-size:14px}
+.brand ul{list-style:none;padding:0 24px 18px;flex:1}
+.brand li{padding:8px 0 8px 28px;position:relative;border-top:1px solid var(--line);font-size:15px}
+.brand li:before{content:"✓";position:absolute;left:2px;color:var(--g);font-weight:800}
+.brand li.no{color:#9aa1af}.brand li.no:before{content:"–";color:#9aa1af}
+.foot{background:var(--bg);padding:14px 24px;font-size:13px;color:var(--mut)}
+.set{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:28px;border:1px dashed #b9cf9f;background:#fff;border-radius:14px;padding:18px}
+.set code{background:var(--tint);color:var(--g);padding:5px 12px;border-radius:8px;font-weight:700}
+
 /* contact page */
 form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 label{font-weight:600;font-size:14px;display:block}

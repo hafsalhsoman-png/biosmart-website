@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BioSMART — Fingerprint time and attendance software</title>
 <meta name="description" content="BioSMART is Windows time and attendance software for ZKTeco, eSSL-type and Biomax fingerprint terminals. Multi-branch, shifts, leave and reports.">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=2">
 </head>
 <body>
 <div class="top"><div class="wrap"><nav>
@@ -24,7 +24,7 @@
   <div class="frame"><img src="images/dashboard.png" width="1280" height="800" alt="BioSMART dashboard showing present, absent and late employees and the latest punches (demo data)"></div>
 </div></header>
 
-<div class="brands"><span>Works with</span><span>ZKTeco</span><span>eSSL</span><span>Horus</span><span>Biomax</span></div>
+<div class="brands"><span>Works with</span><span>ZKTeco</span><span>eSSL</span><span>Biomax</span></div>
 
 <section>
   <div class="wrap">
@@ -67,15 +67,27 @@
 </div></section>
 
 <section class="alt" id="terminals"><div class="wrap">
-  <h2>Supported terminals</h2>
-  <p class="sub">Not sure about your model? Send us the model name and we will check.</p>
-  <div class="table"><table>
-    <tr><th>Terminal type</th><th>Tried with</th><th>What works</th></tr>
-    <tr><td><b>ZKTeco push (ADMS), including compatible eSSL models</b></td><td>ZKTeco terminals</td><td>Punches, users, fingerprint, face, card, password</td></tr>
-    <tr><td><b>Horus</b></td><td>Horus E1-FP</td><td>Punches, users, fingerprint</td></tr>
-    <tr><td><b>Biomax (FK web)</b></td><td>N-WL20</td><td>Punches, users, fingerprint, password</td></tr>
-  </table></div>
-  <p class="note">Fingerprint and face templates copy between terminals of the same type. A remote Biomax terminal needs a server with a fixed public IP address.</p>
+  <h2>Works with the terminals you already have</h2>
+  <p class="sub">ZKTeco, eSSL and Biomax, together on one server.</p>
+  <div class="grid">
+    <div class="brand">
+      <div class="head"><div class="name">ZKTeco</div><div class="kind">Models with push / ADMS</div></div>
+      <ul><li>Punches arrive live</li><li>Employees sync automatically</li><li>Fingerprint</li><li>Face (same face type)</li><li>Card and password</li></ul>
+      <div class="foot">Remote sites can use a domain name or IP address.</div>
+    </div>
+    <div class="brand">
+      <div class="head"><div class="name">eSSL</div><div class="kind">Models with ADMS / cloud server</div></div>
+      <ul><li>Punches arrive live</li><li>Employees sync automatically</li><li>Fingerprint</li><li>Face (same face type)</li><li>Card and password</li></ul>
+      <div class="foot">Not sure about yours? Send us the model name.</div>
+    </div>
+    <div class="brand">
+      <div class="head"><div class="name">Biomax</div><div class="kind">FK web models, tried on N-WL20</div></div>
+      <ul><li>Punches arrive live</li><li>Employees sync automatically</li><li>Fingerprint</li><li>Password</li><li class="no">Face and card: not yet</li></ul>
+      <div class="foot">Remote sites need a fixed public IP address.</div>
+    </div>
+  </div>
+  <div class="set"><b>Connecting takes a minute:</b><span>on the terminal set Server</span><code>your PC's IP</code><span>and Port</span><code>8090</code><span>then approve it in BioSMART.</span></div>
+  <p class="note" style="text-align:center">Fingerprints and faces copy between terminals of the same type.</p>
 </div></section>
 
 <section><div class="wrap split">
