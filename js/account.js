@@ -163,8 +163,8 @@
     $('notReady').hidden = false;
     return;
   }
-  // The email forms appear only once the service can send codes.
-  fetch(config.api + '/api/config').then((r) => r.json()).then((c) => { $('emailArea').hidden = !c.emailEnabled; }).catch(() => {});
+  // Until the service can send codes, say so above the email form.
+  fetch(config.api + '/api/config').then((r) => r.json()).then((c) => { $('emailSoon').hidden = c.emailEnabled; }).catch(() => {});
   if (token) load().catch((err) => showError(err.message));
   if (!config.googleClientId) {
     $('notReady').hidden = false;

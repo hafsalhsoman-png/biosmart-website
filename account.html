@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My account — BioSMART</title>
 <meta name="description" content="Sign in to get your BioSMART license key or ask for a Pro plan.">
-<link rel="stylesheet" href="css/site.css?v=6">
+<link rel="stylesheet" href="css/site.css?v=7">
 </head>
 <body>
 <div class="top"><div class="wrap"><nav>
@@ -22,8 +22,9 @@
     <div id="googleButton"></div>
     <p class="note" id="notReady" hidden>Google sign-in is not open yet.</p>
 
-    <div id="emailArea" hidden>
+    <div id="emailArea">
       <div class="or">or</div>
+      <p class="note soon" id="emailSoon" hidden>Email sign-in is opening soon. For now, please use Google.</p>
 
       <form id="loginForm" class="stack">
         <label>Email<input type="email" name="email" required autocomplete="username"></label>
@@ -107,7 +108,7 @@
 </div></section>
 
 <script src="js/account-config.js"></script>
-<script src="js/account.js?v=2"></script>
+<script src="js/account.js?v=3"></script>
 <script src="js/download.js"></script>
 </body>
 </html>
