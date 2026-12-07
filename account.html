@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My account — BioSMART</title>
+<meta name="description" content="Sign in to get your BioSMART license key or ask for a Pro plan.">
+<link rel="stylesheet" href="css/site.css?v=5">
+</head>
+<body>
+<div class="top"><div class="wrap"><nav>
+  <a class="logo" href="index.html">bio<b>smart</b></a>
+  <a class="l" href="index.html#features">Features</a><a class="l" href="index.html#terminals">Terminals</a><a class="l" href="index.html#plans">Plans</a><a class="l keep" href="contact.html">Contact us</a>
+  <a class="btn p" data-download href="https://github.com/hafsalhsoman-png/biosmart-releases/releases/latest">Download</a>
+</nav></div></div>
+
+<section class="alt account"><div class="wrap narrow">
+  <h2>Your BioSMART account</h2>
+  <p class="sub">Get your Free license key, ask for a Pro plan and find your keys again.</p>
+  <div class="msg bad" id="error" role="alert" hidden></div>
+
+  <div class="box center" id="signedOut">
+    <h3>Sign in or sign up</h3>
+    <p>Use your Google account. We do not see or store your password.</p>
+    <div id="googleButton"></div>
+    <p class="note" id="notReady" hidden>Sign-in is not open yet. Please <a href="contact.html"><u>contact us</u></a> for a key.</p>
+  </div>
+
+  <div id="signedIn" hidden>
+    <div class="who"><span id="who"></span><button type="button" class="btn s" id="signOut">Sign out</button></div>
+
+    <div class="box">
+      <h3>New license request</h3>
+      <form id="requestForm">
+        <label class="full">Installation ID *<input name="installationId" required placeholder="BSM-XXXX-XXXX" maxlength="13" autocomplete="off">
+          <small>In BioSMART open Settings &gt; License and copy the Installation ID.</small></label>
+        <label>Company *<input name="company" required maxlength="120" autocomplete="organization"></label>
+        <label>Phone<input type="tel" name="phone" maxlength="30" autocomplete="tel"></label>
+        <label class="full">Plan
+          <select name="plan">
+            <option value="free">Free: 2 terminals, 200 employees</option>
+            <option value="pro5">Pro 5: 5 terminals, 500 employees</option>
+            <option value="pro10">Pro 10: 10 terminals, 1,000 employees</option>
+            <option value="pro20">Pro 20: 20 terminals, 2,000 employees</option>
+            <option value="pro30">Pro 30: 30 terminals, 3,000 employees</option>
+            <option value="pro40">Pro 40: 40 terminals, 4,000 employees</option>
+          </select></label>
+        <label class="full">Note<textarea name="note" rows="3" maxlength="500"></textarea></label>
+        <div class="full"><button class="btn p" type="submit">Send request</button></div>
+        <div class="full msg ok" id="sent" role="status" hidden></div>
+      </form>
+    </div>
+
+    <h3 class="gap">Your requests and keys</h3>
+    <div id="mine"></div>
+
+    <div id="admin" hidden>
+      <h3 class="gap">Approval page (staff only)</h3>
+      <p class="note" id="totals"></p>
+      <div id="all"></div>
+    </div>
+  </div>
+</div></section>
+
+<script src="js/account-config.js"></script>
+<script src="js/account.js"></script>
+<script src="js/download.js"></script>
+</body>
+</html>
