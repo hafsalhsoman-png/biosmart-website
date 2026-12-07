@@ -10,7 +10,7 @@
 <div class="top"><div class="wrap"><nav>
   <a class="logo" href="index.html">bio<b>smart</b></a>
   <a class="l" href="#features">Features</a><a class="l" href="#terminals">Terminals</a><a class="l" href="#reports">Reports</a><a class="l" href="#plans">Plans</a><a class="l" href="#faq">FAQ</a><a class="l keep" href="contact.html">Contact us</a>
-  <a class="btn p" href="https://github.com/hafsalhsoman-png/biosmart-releases/releases/latest">Download</a>
+  <a class="btn p" data-download href="https://github.com/hafsalhsoman-png/biosmart-releases/releases/latest">Download</a>
 </nav></div></div>
 
 <header class="hero"><div class="wrap">
@@ -18,8 +18,8 @@
     <span class="tag">Time &amp; attendance for Windows</span>
     <h1>Fingerprint attendance for every branch, in one place</h1>
     <p class="lead">Connect your terminals, manage shifts and leave, and get ready-made reports. BioSMART runs on your own PC, so your data stays with you.</p>
-    <div class="cta"><a class="btn p" href="https://github.com/hafsalhsoman-png/biosmart-releases/releases/latest">Download free</a><a class="btn s" href="contact.html">Request a demo</a></div>
-    <p class="note">Free plan: 2 terminals and 200 employees. 64-bit Windows 10 or 11.</p>
+    <div class="cta"><a class="btn p" data-download href="https://github.com/hafsalhsoman-png/biosmart-releases/releases/latest">Download free</a><a class="btn s" href="contact.html">Request a demo</a></div>
+    <p class="note">Free plan: 2 terminals and 200 employees. 64-bit Windows 10 or 11.<span id="version"></span></p>
   </div>
   <div class="frame"><img src="images/dashboard.png" width="1280" height="800" alt="BioSMART dashboard showing present, absent and late employees and the latest punches (demo data)"></div>
 </div></header>
@@ -127,7 +127,7 @@
 </div></section>
 
 <div class="band"><h2>Try BioSMART on your own PC</h2><p>Download the installer, or let us set it up for you.</p>
-  <div class="cta" style="justify-content:center"><a class="btn s" href="https://github.com/hafsalhsoman-png/biosmart-releases/releases/latest">Download</a><a class="btn s" href="contact.html">Contact us</a></div></div>
+  <div class="cta" style="justify-content:center"><a class="btn s" data-download href="https://github.com/hafsalhsoman-png/biosmart-releases/releases/latest">Download</a><a class="btn s" href="contact.html">Contact us</a></div></div>
 
 <footer><div class="wrap">
   <div><a class="logo" href="index.html">bio<b>smart</b></a><br>Fingerprint time and attendance</div>
@@ -142,5 +142,6 @@
     shots.forEach((shot, i) => { shot.hidden = i !== Number(tab.dataset.shot); });
   }));
 </script>
+<script src="js/download.js"></script>
 </body>
 </html>
