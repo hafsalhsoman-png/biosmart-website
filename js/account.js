@@ -20,11 +20,11 @@
   async function api(path, body) {
     const response = await fetch(config.api + path, {
       method: body ? 'POST' : 'GET',
-      headers: { Authorization: `Bearer ${token}`, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+      headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(body ? { 'Content-Type': 'application/json' } : {}) },
       body: body ? JSON.stringify(body) : undefined,
     });
     const data = await response.json().catch(() => ({}));
-    if (response.status === 401) signOut();
+    if (response.status === 401 && !path.startsWith('/api/auth/')) signOut();
     if (!response.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
     return data;
   }
@@ -80,7 +80,57 @@
     }
   }
 
-  $('signOut').onclick = () => { window.google?.accounts.id.disableAutoSelect(); signOut(); };
+  $('signOut').onclick = async () => {
+    window.google?.accounts.id.disableAutoSelect();
+    if (token?.startsWith('sess_')) await api('/api/auth/logout', {}).catch(() => {});
+    signOut();
+  };
+
+  // Email and password: one form shows at a time. The code is only for proving the address is yours.
+  const TITLES = { loginForm: 'Sign in to your account', signupForm: 'Create your account', verifyForm: 'Verify your email', forgotForm: 'Reset your password', resetForm: 'Choose a new password' };
+  let pendingEmail = '';
+  function show(id) {
+    Object.keys(TITLES).forEach((form) => { $(form).hidden = form !== id; });
+    $('title').textContent = TITLES[id];
+    showError('');
+  }
+  document.querySelectorAll('[data-show]').forEach((button) => button.addEventListener('click', () => show(button.dataset.show)));
+
+  function onSubmit(id, handler) {
+    $(id).addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = event.target;
+      const button = form.querySelector('button[type=submit]');
+      button.disabled = true;
+      try {
+        showError('');
+        await handler(Object.fromEntries(new FormData(form)), form);
+      } catch (err) {
+        showError(err.message);
+      }
+      button.disabled = false;
+    });
+  }
+  async function signedInWith({ token: session }, form) {
+    token = session;
+    sessionStorage.setItem(STORE, token);
+    form.reset();
+    await load();
+  }
+  onSubmit('loginForm', async (data, form) => signedInWith(await api('/api/auth/login', data), form));
+  onSubmit('signupForm', async (data) => {
+    await api('/api/auth/signup', data);
+    pendingEmail = data.email;
+    $('sentTo').textContent = data.email;
+    show('verifyForm');
+  });
+  onSubmit('verifyForm', async (data, form) => signedInWith(await api('/api/auth/verify', { ...data, email: pendingEmail }), form));
+  onSubmit('forgotForm', async (data) => {
+    await api('/api/auth/forgot', data);
+    pendingEmail = data.email;
+    show('resetForm');
+  });
+  onSubmit('resetForm', async (data, form) => signedInWith(await api('/api/auth/reset', { ...data, email: pendingEmail }), form));
 
   $('requestForm').addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -109,7 +159,14 @@
     button.disabled = false;
   });
 
-  if (!config.googleClientId || !config.api) {
+  if (!config.api) {
+    $('notReady').hidden = false;
+    return;
+  }
+  // The email forms appear only once the service can send codes.
+  fetch(config.api + '/api/config').then((r) => r.json()).then((c) => { $('emailArea').hidden = !c.emailEnabled; }).catch(() => {});
+  if (token) load().catch((err) => showError(err.message));
+  if (!config.googleClientId) {
     $('notReady').hidden = false;
     return;
   }
@@ -127,5 +184,4 @@
   };
   script.onerror = () => showError('Google sign-in could not load. Check your internet connection.');
   document.head.append(script);
-  if (token) load().catch((err) => showError(err.message));
 })();

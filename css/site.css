@@ -136,3 +136,22 @@ small{display:block;font-weight:400;color:var(--mut);margin-top:4px}
 .badge.issued{background:var(--tint);color:var(--g)}.badge.rejected{background:#fdecec;color:#a11}
 .key{display:block;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;margin:10px 0}
 .req textarea{margin:10px 0}
+
+/* sign-in: form on the left, the app on the right */
+.auth{display:grid;grid-template-columns:1fr 1.15fr;min-height:calc(100vh - 68px)}
+.auth[hidden]{display:none}
+.auth-form{display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.auth-box{width:100%;max-width:360px;text-align:center}
+.auth-box h1{font-size:22px;letter-spacing:0;margin:12px 0 20px}
+.auth-art{background:linear-gradient(160deg,#16260a,#3B6D11);color:#fff;padding:56px 0 0 56px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.auth-art h2{text-align:left;font-size:28px;padding-right:40px}
+.auth-art img{width:115%;max-width:none;border-radius:14px 0 0 0;box-shadow:-10px -10px 50px #0005}
+.or{display:flex;align-items:center;gap:12px;color:#9aa1af;font-size:13px;margin:18px 0}
+.or:before,.or:after{content:"";height:1px;background:var(--line);flex:1}
+form.stack{display:grid;grid-template-columns:1fr;gap:14px;text-align:left}
+form.stack[hidden]{display:none}
+.links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.links button{background:none;border:0;color:var(--g);font:600 14px "Segoe UI",system-ui,sans-serif;cursor:pointer;padding:0}
+.fine{margin-top:18px}
+.top-error{max-width:640px;margin:14px auto 0}
+@media(max-width:860px){.auth{grid-template-columns:1fr}.auth-art{display:none}}

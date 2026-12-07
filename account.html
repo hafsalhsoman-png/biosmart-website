@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My account — BioSMART</title>
 <meta name="description" content="Sign in to get your BioSMART license key or ask for a Pro plan.">
-<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="stylesheet" href="css/site.css?v=6">
 </head>
 <body>
 <div class="top"><div class="wrap"><nav>
@@ -13,20 +13,66 @@
   <a class="btn p" data-download href="https://github.com/hafsalhsoman-png/biosmart-releases/releases/latest">Download</a>
 </nav></div></div>
 
-<section class="alt account"><div class="wrap narrow">
+<div class="msg bad top-error" id="error" role="alert" hidden></div>
+
+<div class="auth" id="signedOut">
+  <div class="auth-form"><div class="auth-box">
+    <span class="logo">bio<b>smart</b></span>
+    <h1 id="title">Sign in to your account</h1>
+    <div id="googleButton"></div>
+    <p class="note" id="notReady" hidden>Google sign-in is not open yet.</p>
+
+    <div id="emailArea" hidden>
+      <div class="or">or</div>
+
+      <form id="loginForm" class="stack">
+        <label>Email<input type="email" name="email" required autocomplete="username"></label>
+        <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+        <button class="btn p" type="submit">Sign in</button>
+        <p class="links"><button type="button" data-show="forgotForm">Forgot password?</button><button type="button" data-show="signupForm">Create an account</button></p>
+      </form>
+
+      <form id="signupForm" class="stack" hidden>
+        <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+        <label>Email<input type="email" name="email" required autocomplete="username"></label>
+        <label>Password<input type="password" name="password" required minlength="8" maxlength="128" autocomplete="new-password"><small>At least 8 characters.</small></label>
+        <button class="btn p" type="submit">Create account</button>
+        <p class="links"><button type="button" data-show="loginForm">I already have an account</button></p>
+      </form>
+
+      <form id="verifyForm" class="stack" hidden>
+        <p class="note">We emailed a 6-digit code to <b id="sentTo"></b>. Check spam too.</p>
+        <label>Code<input name="code" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></label>
+        <button class="btn p" type="submit">Verify email</button>
+        <p class="links"><button type="button" data-show="signupForm">Back</button></p>
+      </form>
+
+      <form id="forgotForm" class="stack" hidden>
+        <label>Email<input type="email" name="email" required autocomplete="username"></label>
+        <button class="btn p" type="submit">Email me a reset code</button>
+        <p class="links"><button type="button" data-show="loginForm">Back to sign in</button></p>
+      </form>
+
+      <form id="resetForm" class="stack" hidden>
+        <p class="note">If that address has an account, a code is on its way.</p>
+        <label>Code<input name="code" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></label>
+        <label>New password<input type="password" name="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+        <button class="btn p" type="submit">Save password and sign in</button>
+        <p class="links"><button type="button" data-show="loginForm">Back to sign in</button></p>
+      </form>
+    </div>
+    <p class="note fine">By continuing you agree to our <a href="privacy.html"><u>privacy policy</u></a>.</p>
+  </div></div>
+  <div class="auth-art">
+    <h2>Attendance for every branch, on your own PC</h2>
+    <img src="images/dashboard.png" width="1280" height="800" alt="BioSMART dashboard (demo data)">
+  </div>
+</div>
+
+<section class="alt account" id="signedIn" hidden><div class="wrap narrow">
   <h2>Your BioSMART account</h2>
   <p class="sub">Get your Free license key, ask for a Pro plan and find your keys again.</p>
-  <div class="msg bad" id="error" role="alert" hidden></div>
-
-  <div class="box center" id="signedOut">
-    <h3>Sign in or sign up</h3>
-    <p>Use your Google account. We do not see or store your password.</p>
-    <div id="googleButton"></div>
-    <p class="note" id="notReady" hidden>Sign-in is not open yet. Please <a href="contact.html"><u>contact us</u></a> for a key.</p>
-  </div>
-
-  <div id="signedIn" hidden>
-    <div class="who"><span id="who"></span><button type="button" class="btn s" id="signOut">Sign out</button></div>
+  <div class="who"><span id="who"></span><button type="button" class="btn s" id="signOut">Sign out</button></div>
 
     <div class="box">
       <h3>New license request</h3>
@@ -58,11 +104,10 @@
       <p class="note" id="totals"></p>
       <div id="all"></div>
     </div>
-  </div>
 </div></section>
 
 <script src="js/account-config.js"></script>
-<script src="js/account.js"></script>
+<script src="js/account.js?v=2"></script>
 <script src="js/download.js"></script>
 </body>
 </html>
