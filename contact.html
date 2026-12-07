@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact us — BioSMART</title>
+<meta name="description" content="Ask for a BioSMART demo, a price or help connecting your fingerprint terminals.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><nav>
+  <a class="logo" href="index.html">bio<b>smart</b></a>
+  <a class="l" href="index.html#features">Features</a><a class="l" href="index.html#terminals">Terminals</a><a class="l" href="index.html#reports">Reports</a><a class="l" href="index.html#plans">Plans</a><a class="l" href="index.html#faq">FAQ</a><a class="l keep" href="contact.html">Contact us</a>
+  <a class="btn p" href="https://github.com/hafsalhsoman-png/biosmart-releases/releases/latest">Download</a>
+</nav></div></div>
+
+<section class="alt"><div class="wrap">
+  <h2>Contact us</h2>
+  <p class="sub">Ask for a demo, a price, or help with your terminals.</p>
+  <div class="narrow">
+    <div class="box">
+      <form id="contactForm" action="https://api.staticforms.xyz/submit" method="post">
+        <!-- StaticForms delivers the message by email. -->
+        <input type="hidden" name="accessKey" value="sf_h8gc02d78g0d3i6ccmjjk139">
+        <input type="hidden" name="subject" value="BioSMART website enquiry">
+        <input class="hp" type="text" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Your name *<input name="name" required maxlength="80" autocomplete="name"></label>
+        <label>Company<input name="company" maxlength="100" autocomplete="organization"></label>
+        <label>Email *<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+        <label>Phone *<input type="tel" name="phone" required maxlength="30" autocomplete="tel"></label>
+        <label class="full">Number of fingerprint terminals
+          <select name="terminals"><option>1 or 2</option><option>3 to 5</option><option>6 to 10</option><option>More than 10</option><option>Not sure yet</option></select>
+        </label>
+        <label class="full">Your message *<textarea name="message" rows="5" required maxlength="2000"></textarea></label>
+        <div class="full"><button class="btn p" type="submit">Send message</button></div>
+        <div class="full msg" id="formMessage" role="status" hidden></div>
+      </form>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="index.html">bio<b>smart</b></a><br>Fingerprint time and attendance</div>
+  <div><a href="index.html">Home</a> · <a href="index.html#plans">Plans</a></div>
+</div></footer>
+
+<script>
+  const form = document.getElementById('contactForm');
+  const message = document.getElementById('formMessage');
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = form.querySelector('button');
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    message.hidden = true;
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success === false) throw new Error('not sent');
+      message.className = 'full msg ok';
+      message.textContent = 'Thank you. Your message has been sent and we will contact you.';
+      form.reset();
+    } catch {
+      message.className = 'full msg bad';
+      message.textContent = 'Your message could not be sent. Please try again later.';
+    }
+    message.hidden = false;
+    button.disabled = false;
+    button.textContent = 'Send message';
+  });
+</script>
+</body>
+</html>
