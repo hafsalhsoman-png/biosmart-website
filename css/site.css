@@ -75,9 +75,17 @@ details p{color:var(--mut);margin-top:10px}
 
 .band{background:var(--g);color:#fff;text-align:center;padding:60px 24px}
 .band h2{margin-bottom:8px}.band p{opacity:.85;margin-bottom:22px}
-footer{background:#111827;color:#9aa4b8;padding:36px 0;font-size:14px}
-footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
-footer .logo{color:#fff;font-size:20px}
+footer{background:#111827;color:#9aa4b8;padding:52px 0 24px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+footer .logo{color:#fff;font-size:22px;display:inline-block;margin-bottom:10px}
+footer p{max-width:300px}
+footer h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+footer nav{display:block;height:auto;font-size:14px}
+footer nav a{display:block;padding:4px 0}
+footer a:not(.btn):hover{color:#fff}
+footer .demo{display:block;margin-top:12px}
+footer .bar{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid #263048;margin-top:36px;padding-top:20px;font-size:13px}
+@media(max-width:860px){footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:1/-1}}
 
 /* terminal brand cards */
 .brand{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
