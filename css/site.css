@@ -158,3 +158,15 @@ form.stack[hidden]{display:none}
 
 #googleButton{min-height:44px}
 .soon{background:#fff4d6;color:#8a5a00;border-radius:10px;padding:9px 12px;margin:0 0 14px}
+
+/* staff panel */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{display:block;font-size:24px}.stat span{font-size:13px;color:var(--mut)}
+.panel[hidden]{display:none}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tools>input{flex:1;min-width:200px;margin:0}
+label.check{display:flex;gap:8px;align-items:center}label.check input{width:auto;margin:0}
+label[hidden]{display:none}
+.btn.small{padding:6px 10px;font-size:13px}
+.panel table{min-width:640px}.panel td{font-size:14px;padding:10px 12px}
+@media(max-width:860px){.stats{grid-template-columns:1fr 1fr}}

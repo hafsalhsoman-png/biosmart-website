@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My account — BioSMART</title>
 <meta name="description" content="Sign in to get your BioSMART license key or ask for a Pro plan.">
-<link rel="stylesheet" href="css/site.css?v=7">
+<link rel="stylesheet" href="css/site.css?v=8">
 </head>
 <body>
 <div class="top"><div class="wrap"><nav>
@@ -24,7 +24,7 @@
 
     <div id="emailArea">
       <div class="or">or</div>
-      <p class="note soon" id="emailSoon" hidden>Email sign-in is opening soon. For now, please use Google.</p>
+      <p class="note soon" id="emailSoon" hidden>Email sign-up is opening soon. New here? Please use Google.</p>
 
       <form id="loginForm" class="stack">
         <label>Email<input type="email" name="email" required autocomplete="username"></label>
@@ -101,14 +101,48 @@
     <div id="mine"></div>
 
     <div id="admin" hidden>
-      <h3 class="gap">Approval page (staff only)</h3>
-      <p class="note" id="totals"></p>
-      <div id="all"></div>
+      <h3 class="gap">Staff panel</h3>
+      <div class="stats" id="stats"></div>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="tabRequests">Requests</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="tabCreate">Create key</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="tabKeys">Keys issued</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="tabCustomers">Customers</button>
+      </div>
+
+      <div id="tabRequests" class="panel"><div id="all"></div></div>
+
+      <div id="tabCreate" class="panel box" hidden>
+        <form id="keyForm">
+          <label class="full">Installation ID *<input name="installationId" required placeholder="BSM-XXXX-XXXX" maxlength="13" autocomplete="off"></label>
+          <label>Company *<input name="company" required maxlength="120" autocomplete="off"></label>
+          <label>Phone<input name="phone" maxlength="30" autocomplete="off"></label>
+          <label>Customer email<input type="email" name="email" maxlength="254" autocomplete="off"><small>If they have an account, the key shows there.</small></label>
+          <label>Plan
+            <select name="plan"><option value="free">Free (2 / 200)</option><option value="pro5">Pro 5</option><option value="pro10">Pro 10</option><option value="pro20">Pro 20</option><option value="pro30">Pro 30</option><option value="pro40">Pro 40</option></select></label>
+          <label class="full signs">Valid until<input type="date" name="expires"><small>Empty means one year.</small></label>
+          <label class="full check signs"><input type="checkbox" name="never" value="never"> Never ends (paid plans only)</label>
+          <label class="full pastes">License key *<textarea name="key" rows="3"></textarea><small>Make it with the License Generator on your PC and paste it here.</small></label>
+          <label class="full">Note (payment, invoice number…)<input name="note" maxlength="400" autocomplete="off"></label>
+          <div class="full"><button class="btn p" type="submit">Create key</button></div>
+          <div class="full" id="newKey"></div>
+        </form>
+      </div>
+
+      <div id="tabKeys" class="panel" hidden>
+        <div class="tools"><input id="searchKeys" placeholder="Search company, ID or email"><label class="check"><input type="checkbox" id="expiring"> Ending in 60 days</label><button type="button" class="btn s" id="exportKeys">Export CSV</button></div>
+        <div class="table"><table><thead><tr><th>Company</th><th>Installation ID</th><th>Plan</th><th>Valid until</th><th></th></tr></thead><tbody id="keyRows"></tbody></table></div>
+      </div>
+
+      <div id="tabCustomers" class="panel" hidden>
+        <div class="tools"><input id="searchCustomers" placeholder="Search name or email"><button type="button" class="btn s" id="exportCustomers">Export CSV</button></div>
+        <div class="table"><table><thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Company</th><th>Plans</th></tr></thead><tbody id="customerRows"></tbody></table></div>
+      </div>
     </div>
 </div></section>
 
 <script src="js/account-config.js"></script>
-<script src="js/account.js?v=3"></script>
+<script src="js/account.js?v=4"></script>
 <script src="js/download.js"></script>
 </body>
 </html>

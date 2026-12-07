@@ -73,12 +73,96 @@
     $('who').textContent = `Signed in as ${me.user.name} (${me.user.email})`;
     $('mine').replaceChildren(...(me.requests.length ? me.requests.map((r) => card(r, false)) : [el('p', { className: 'note', textContent: 'No requests yet.' })]));
     $('admin').hidden = !me.user.isAdmin;
-    if (me.user.isAdmin) {
-      const all = await api('/api/admin/requests');
-      $('totals').textContent = `${all.customers} customer accounts, ${all.requests.filter((r) => r.status === 'pending').length} requests waiting.`;
-      $('all').replaceChildren(...all.requests.map((r) => card(r, true)));
-    }
+    // Staff work in the panel; the request form and "my keys" are for customers.
+    const own = [$('requestForm').closest('.box'), $('mine'), $('mine').previousElementSibling];
+    own.forEach((node) => { node.style.display = me.user.isAdmin ? 'none' : ''; });
+    document.querySelector('#signedIn h2').textContent = me.user.isAdmin ? 'BioSMART staff' : 'Your BioSMART account';
+    document.querySelector('#signedIn .sub').textContent = me.user.isAdmin ? 'Approve requests, create license keys and see your customers.' : 'Get your Free license key, ask for a Pro plan and find your keys again.';
+    if (me.user.isAdmin) await loadStaff(me.canSign);
   }
+
+  // ---------------------------------------------------------------- staff panel
+
+  let staff = { requests: [], customers: [] };
+  const endsIn = (r) => (r.expires ? Math.round((Date.parse(r.expires) - Date.now()) / 86400000) : null);
+
+  async function loadStaff(canSign) {
+    const [all, people] = await Promise.all([api('/api/admin/requests'), api('/api/admin/customers')]);
+    staff = { requests: all.requests, customers: people.customers };
+    document.querySelectorAll('.signs').forEach((n) => { n.hidden = !canSign; });
+    document.querySelectorAll('.pastes').forEach((n) => { n.hidden = canSign; });
+    $('keyForm').elements.key.required = !canSign;
+    const issued = staff.requests.filter((r) => r.status === 'issued');
+    const stat = (value, label) => el('div', { className: 'stat' }, el('b', { textContent: value }), el('span', { textContent: label }));
+    $('stats').replaceChildren(
+      stat(staff.customers.length, 'Customers'),
+      stat(staff.requests.filter((r) => r.status === 'pending').length, 'Waiting'),
+      stat(issued.length, 'Keys issued'),
+      stat(issued.filter((r) => endsIn(r) !== null && endsIn(r) <= 60).length, 'Ending soon'));
+    const open = staff.requests.filter((r) => r.status === 'pending');
+    $('all').replaceChildren(...(open.length ? open.map((r) => card(r, true)) : [el('p', { className: 'note', textContent: 'No requests waiting.' })]));
+    drawKeys();
+    drawCustomers();
+  }
+
+  const matches = (query, ...values) => values.join(' ').toLowerCase().includes(query.trim().toLowerCase());
+  const shownKeys = () => staff.requests.filter((r) => r.status === 'issued'
+    && matches($('searchKeys').value, r.company, r.installationId, r.email, r.note)
+    && (!$('expiring').checked || (endsIn(r) !== null && endsIn(r) <= 60)));
+  const shownCustomers = () => staff.customers.filter((c) => matches($('searchCustomers').value, c.name, c.email)).map((c) => {
+    const own = staff.requests.filter((r) => r.email === c.email);
+    return { ...c, company: [...new Set(own.map((r) => r.company))].join(', '), plans: own.filter((r) => r.status === 'issued').map((r) => r.planName).join(', ') };
+  });
+  const rows = (id, list, cells) => $(id).replaceChildren(...list.map((item) => el('tr', {}, ...cells(item).map((c) => el('td', {}, c)))));
+
+  function drawKeys() {
+    rows('keyRows', shownKeys(), (r) => {
+      const copy = el('button', { type: 'button', className: 'btn s small', textContent: 'Copy key' });
+      copy.onclick = async () => { await navigator.clipboard.writeText(r.key); copy.textContent = 'Copied'; };
+      return [r.company, r.installationId, r.planName, r.expires ?? 'Never', copy];
+    });
+  }
+  function drawCustomers() {
+    rows('customerRows', shownCustomers(), (c) => [c.name, c.email, c.joined.slice(0, 10), c.company, c.plans]);
+  }
+
+  function exportCsv(name, header, list) {
+    // A leading = + - @ would be run as a formula by Excel, so it is made plain text.
+    const cell = (v) => `"${String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+    const csv = [header, ...list].map((row) => row.map(cell).join(',')).join('\r\n');
+    const link = el('a', { href: URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' })), download: name });
+    link.click();
+    URL.revokeObjectURL(link.href);
+  }
+
+  $('searchKeys').oninput = drawKeys;
+  $('expiring').onchange = drawKeys;
+  $('searchCustomers').oninput = drawCustomers;
+  $('exportKeys').onclick = () => exportCsv('biosmart-keys.csv', ['Company', 'Installation ID', 'Plan', 'Valid until', 'Email', 'Phone', 'Note', 'Key'],
+    shownKeys().map((r) => [r.company, r.installationId, r.planName, r.expires ?? 'Never', r.email, r.phone, r.note, r.key]));
+  $('exportCustomers').onclick = () => exportCsv('biosmart-customers.csv', ['Name', 'Email', 'Joined', 'Company', 'Plans'],
+    shownCustomers().map((c) => [c.name, c.email, c.joined.slice(0, 10), c.company, c.plans]));
+  document.querySelectorAll('[data-tab]').forEach((tab) => tab.addEventListener('click', () => {
+    document.querySelectorAll('[data-tab]').forEach((t) => { t.setAttribute('aria-selected', t === tab); $(t.dataset.tab).hidden = t !== tab; });
+  }));
+  $('keyForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = event.target;
+    const button = form.querySelector('button[type=submit]');
+    button.disabled = true;
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      if (data.never) data.expires = 'never';
+      const made = await api('/api/admin/keys', data);
+      showError('');
+      $('newKey').replaceChildren(card(made, false));
+      form.reset();
+      await load();
+    } catch (err) {
+      showError(err.message);
+    }
+    button.disabled = false;
+  });
 
   $('signOut').onclick = async () => {
     window.google?.accounts.id.disableAutoSelect();
