@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Getting started with BioSMART — install, license and connect your terminal</title>
+<meta name="description" content="Step-by-step guide: install BioSMART, sign in, get your free license key, connect a ZKTeco, eSSL or Biomax terminal and see your first attendance report.">
+<link rel="stylesheet" href="css/site.css?v=5">
+</head>
+<body>
+<div class="top"><div class="wrap"><nav>
+  <a class="logo" href="index.html">bio<b>smart</b></a>
+  <a class="l" href="index.html#features">Features</a><a class="l" href="index.html#terminals">Terminals</a><a class="l" href="index.html#plans">Plans</a><a class="l keep" href="guide.html">Get started</a><a class="l keep" href="contact.html">Contact us</a><a class="l keep" href="account.html">Sign in</a>
+  <a class="btn p" data-download href="https://github.com/hafsalhsoman-png/biosmart-releases/releases/latest">Download</a>
+</nav></div></div>
+
+<header class="hero guide-hero"><div class="wrap narrow">
+  <span class="tag">Getting started</span>
+  <h1>From download to your first report in 30 minutes</h1>
+  <p class="lead">Five short steps. You need a Windows PC and your fingerprint terminal on the same network.</p>
+  <div class="chips">
+    <a href="#install"><b>1</b> Install</a><a href="#signin"><b>2</b> Sign in</a><a href="#license"><b>3</b> Free key</a><a href="#connect"><b>4</b> Connect terminal</a><a href="#first"><b>5</b> First report</a>
+  </div>
+</div></header>
+
+<section id="before"><div class="wrap narrow">
+  <h2>Before you start</h2>
+  <p class="sub">A few minutes of preparation saves most problems later.</p>
+  <div class="grid two-up">
+    <div class="box"><h3>A PC that stays on</h3><p>64-bit Windows 10 or 11. Terminals send their punches to this PC, so it should be on during working hours.</p></div>
+    <div class="box"><h3>The same network</h3><p>Connect the PC and the terminal to the same router or switch. Give the PC a fixed IP address, or reserve one for it in your router, so the address does not change.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="install"><div class="wrap">
+  <div class="stephead"><span class="num">1</span><div><h2>Download and install</h2><p class="sub">About five minutes. Everything is included, with no other software to install.</p></div></div>
+  <div class="split top">
+    <ol class="how">
+      <li>Press <b>Download</b> on this page and save the installer.</li>
+      <li>Double-click it and let it run as administrator.</li>
+      <li>When it asks for a <b>port</b>, keep the suggested one (8090 if it is free). <b>Write it down</b>, because you type the same number on the terminal.</li>
+      <li>Finish the installer. It opens that port in Windows Firewall for you and adds a <b>BioSMART</b> shortcut to your desktop.</li>
+    </ol>
+    <div>
+      <figure class="frame"><img src="images/guide-windows-warning.svg" width="560" height="300" alt="Windows warning with More info and Run anyway buttons"><figcaption>If Windows shows this, click <b>More info</b>, then <b>Run anyway</b>.</figcaption></figure>
+    </div>
+  </div>
+  <p class="note center">Not sure where to start? <a href="contact.html"><u>We can install it for you</u></a>.</p>
+</div></section>
+
+<section id="signin"><div class="wrap">
+  <div class="stephead"><span class="num">2</span><div><h2>Open BioSMART and create your login</h2><p class="sub">You only do this once.</p></div></div>
+  <div class="split">
+    <ol class="how">
+      <li>Double-click the <b>BioSMART</b> shortcut on the desktop. It opens in your web browser.</li>
+      <li>On the first screen, enter your <b>company name</b> and choose your own <b>username and password</b>. You become the administrator.</li>
+      <li>Keep these details somewhere safe. BioSMART cannot recover a lost administrator password for you.</li>
+    </ol>
+    <figure class="frame"><img src="images/guide-login.png" width="560" height="460" alt="BioSMART sign-in screen"><figcaption>The sign-in screen after the first setup.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="alt" id="license"><div class="wrap">
+  <div class="stephead"><span class="num">3</span><div><h2>Get your free license key</h2><p class="sub">Free covers 2 terminals and 200 employees. Terminals stay paused until a key is added.</p></div></div>
+  <div class="split">
+    <figure class="frame"><img src="images/guide-license.png" width="1280" height="800" alt="Settings, License page showing the Installation ID"><figcaption>Settings &gt; License shows your <b>Installation ID</b>.</figcaption></figure>
+    <ol class="how">
+      <li>In BioSMART open <b>Settings &gt; License</b> and press <b>Copy</b> next to the Installation ID. It looks like <code>BSM-XXXX-XXXX</code>.</li>
+      <li>Go to <a href="account.html"><u>your account page</u></a> and sign in with Google.</li>
+      <li>Paste the ID, enter your company name, keep <b>Free</b> selected and submit. Your key appears on the same page.</li>
+      <li>Copy the key. Back in BioSMART paste it under <b>Add or renew a license key</b> and press <b>Add license key</b>.</li>
+    </ol>
+  </div>
+  <p class="note center">Need more terminals? Choose a Pro plan on the same form and we will reply with your key.</p>
+</div></section>
+
+<section id="connect"><div class="wrap">
+  <div class="stephead"><span class="num">4</span><div><h2>Connect your terminal</h2><p class="sub">Choose your brand. The terminal needs two things: your PC's address and the port.</p></div></div>
+
+  <div class="box find">
+    <h3>First, find the two values</h3>
+    <ul>
+      <li><b>Your PC's IP address.</b> On the PC press the Windows key, type <code>cmd</code>, press Enter, then type <code>ipconfig</code> and press Enter. Read the line <b>IPv4 Address</b>, for example <code>192.168.1.20</code>.</li>
+      <li><b>The port.</b> The one you wrote down in step 1. You can also see it in BioSMART under <b>Settings &gt; Ports</b>.</li>
+    </ul>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-p="0">ZKTeco</button>
+    <button role="tab" aria-selected="false" data-p="1">eSSL</button>
+    <button role="tab" aria-selected="false" data-p="2">Biomax</button>
+  </div>
+  <div class="panes">
+    <div class="pane" id="pane-zk">
+      <div class="split">
+        <ol class="how">
+          <li>On the terminal press <b>Menu</b> and open <b>COMM.</b> (communication).</li>
+          <li>Open <b>Cloud Server Setting</b>. On some models it is called <b>ADMS</b>.</li>
+          <li>Set <b>Enable Domain Name</b> to <b>OFF</b> when you type an IP address.</li>
+          <li>Set <b>Server Address</b> to your PC's IP address and <b>Server Port</b> to your BioSMART port.</li>
+          <li>Keep <b>Enable Proxy Server</b> <b>OFF</b>, then save. Return to the home screen. A small connection icon shows when the terminal has reached the server.</li>
+        </ol>
+        <figure class="frame"><img src="images/guide-terminal-menu.svg" width="780" height="400" alt="Example Cloud Server Setting screen"><figcaption>Example screen. Menu names differ a little between models.</figcaption></figure>
+      </div>
+      <p class="note">Works with ZKTeco terminals that support push or ADMS. Not sure about yours? <a href="contact.html"><u>Send us the model name</u></a>.</p>
+    </div>
+    <div class="pane" id="pane-essl" hidden>
+      <div class="split">
+        <ol class="how">
+          <li>On the terminal press <b>Menu</b> and open <b>COMM.</b></li>
+          <li>Open <b>Cloud Server Setting</b> (or <b>ADMS</b>).</li>
+          <li>Set <b>Enable Domain Name</b> to <b>OFF</b> and enter your PC's IP address as <b>Server Address</b>.</li>
+          <li>Enter your BioSMART port as <b>Server Port</b>. Keep <b>Enable Proxy Server</b> <b>OFF</b>.</li>
+          <li>Save and return to the home screen. The connection icon shows when it works.</li>
+        </ol>
+        <figure class="frame"><img src="images/guide-terminal-menu.svg" width="780" height="400" alt="Example Cloud Server Setting screen"><figcaption>eSSL terminals use the same ADMS screen as ZKTeco.</figcaption></figure>
+      </div>
+      <p class="note">Works with eSSL models that have ADMS or a cloud server setting. Older models without it cannot connect.</p>
+    </div>
+    <div class="pane" id="pane-bio" hidden>
+      <div class="box">
+        <ol class="how">
+          <li>On the terminal open its <b>network</b> or <b>communication</b> settings and find the <b>server</b> (web server) address and port.</li>
+          <li>Enter your PC's IP address and your BioSMART port, and turn on real-time sending where the terminal asks for it.</li>
+          <li>Save. The terminal appears in BioSMART within a minute, the same way as the others.</li>
+        </ol>
+        <p class="note">Biomax menus differ between models. If you cannot find the server screen, <a href="contact.html"><u>send us the model name and a photo of the menu</u></a> and we will tell you exactly where to go. For a branch in another place, the Biomax needs a fixed public IP address.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="gap2">Then approve it in BioSMART</h3>
+  <div class="split">
+    <figure class="frame"><img src="images/guide-terminal-waiting.png" width="1040" height="290" alt="Terminals page with a terminal waiting for approval"><figcaption>The terminal shows up as <b>Waiting for approval</b>. Until you approve it, it keeps its punches.</figcaption></figure>
+    <ol class="how">
+      <li>Open <b>Terminals</b>. Your terminal appears within a minute.</li>
+      <li>Open its <b>⋮ Actions</b> menu and choose <b>Edit</b>.</li>
+      <li>Give it a name, choose its <b>area</b> and check the <b>time zone</b>. Save, and it is approved.</li>
+      <li>Open <b>Terminal users</b>, choose <b>Import from terminal</b> and bring in the people already stored on it.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="alt" id="first"><div class="wrap">
+  <div class="stephead"><span class="num">5</span><div><h2>Review your people and see the first report</h2><p class="sub">Nothing is wiped from your terminal. You only confirm who is who.</p></div></div>
+  <div class="split">
+    <ol class="how">
+      <li>Open <b>Employees</b>. People found on the terminal wait for your review. Check them, then press <b>Confirm all</b> to keep them with their fingerprints.</li>
+      <li>Open <b>Shifts</b>, create your working hours (for example 08:00 to 17:00), and assign them under <b>Schedules</b>.</li>
+      <li>Have someone punch on the terminal. Open <b>Transactions</b> to see the punch arrive.</li>
+      <li>Open <b>Reports</b> and run the <b>Daily time card</b>. Late, early and absent are marked for you.</li>
+    </ol>
+    <figure class="frame"><img src="images/report-daily.png" width="1280" height="800" alt="Daily time card report (demo data)"><figcaption>Daily time card: clock in, clock out and status for each day (demo data).</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="help"><div class="wrap narrow">
+  <h2>If something does not work</h2>
+  <p class="sub">The most common causes, in the order to check them.</p>
+  <details><summary>The terminal does not appear in BioSMART</summary><p>Check three things: the terminal and the PC are on the same network, the <b>Server Address</b> is the PC's current IPv4 address, and the <b>Server Port</b> matches BioSMART's port exactly. The installer opens the port for <b>Private</b> and <b>Domain</b> networks, so if Windows calls your network <b>Public</b>, change it to Private in Windows network settings.</p></details>
+  <details><summary>The terminal shows "Paused (license)"</summary><p>Add your license key under <b>Settings &gt; License</b>. See step 3.</p></details>
+  <details><summary>Punches do not show on the dashboard</summary><p>The terminal must be <b>approved</b> first. Then wait a minute, and check <b>Transactions</b>. If the PC was switched off, the terminal keeps its punches and sends them when BioSMART runs again.</p></details>
+  <details><summary>The punch time is wrong</summary><p>Open the terminal's row under <b>Terminals &gt; Edit</b> and check its <b>time zone</b>, and check the date and time on the PC.</p></details>
+  <details><summary>It stopped working after a restart or router change</summary><p>The PC's IP address probably changed. Run <code>ipconfig</code> again and update the <b>Server Address</b> on the terminal. To stop it happening, give the PC a fixed IP address.</p></details>
+  <details><summary>How do I connect a terminal at another branch?</summary><p>Terminals at other sites reach your PC over the internet. You need a public IP address or a domain name for the PC's network, and the BioSMART port forwarded in the router. We can set this up with you.</p></details>
+  <p class="center" style="margin-top:24px">Still stuck? <a class="btn p" href="contact.html">Contact us</a></p>
+</div></section>
+
+<div class="band"><h2>Ready to try it?</h2><p>Free for 2 terminals and 200 employees.</p>
+  <div class="cta" style="justify-content:center"><a class="btn s" data-download href="https://github.com/hafsalhsoman-png/biosmart-releases/releases/latest">Download</a><a class="btn s" href="account.html">Get your free key</a></div></div>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div>
+      <a class="logo" href="index.html">bio<b>smart</b></a>
+      <p>Fingerprint time and attendance software for ZKTeco, eSSL and Biomax. Your data stays on your own PC.</p>
+    </div>
+    <nav aria-label="Product"><h4>Product</h4><a href="index.html#features">Features</a><a href="index.html#terminals">Terminals</a><a href="index.html#reports">Reports</a><a href="index.html#plans">Plans</a></nav>
+    <nav aria-label="Help"><h4>Help</h4><a href="guide.html">Getting started</a><a href="index.html#faq">FAQ</a><a href="contact.html">Contact us</a><a href="account.html">Sign in / get a key</a></nav>
+    <div><h4>Get started</h4><a class="btn p" data-download href="https://github.com/hafsalhsoman-png/biosmart-releases/releases/latest">Download free</a><a class="demo" href="contact.html">Request a demo</a></div>
+  </div>
+  <div class="bar"><span>© 2026 BioSMART. ZKTeco, eSSL and Biomax are trademarks of their owners.</span><span><a href="privacy.html">Privacy policy</a> · <a href="#">Back to top ↑</a></span></div>
+</div></footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tabs button');
+  const panes = document.querySelectorAll('.panes .pane');
+  tabs.forEach((tab) => tab.addEventListener('click', () => {
+    tabs.forEach((t) => t.setAttribute('aria-selected', t === tab));
+    panes.forEach((pane, i) => { pane.hidden = i !== Number(tab.dataset.p); });
+  }));
+</script>
+<script src="js/download.js"></script>
+</body>
+</html>
