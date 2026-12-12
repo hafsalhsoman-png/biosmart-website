@@ -54,6 +54,7 @@
     reveal();
     token = null;
     sessionStorage.removeItem(STORE);
+    sessionStorage.removeItem('biosmart-user');
     $('signedIn').hidden = true;
     $('signedOut').hidden = false;
   }
@@ -90,6 +91,8 @@
 
   async function load() {
     const me = await api('/api/me');
+    // Remembered for this tab, so the other pages can say who is signed in.
+    sessionStorage.setItem('biosmart-user', JSON.stringify({ name: me.user.name, email: me.user.email, isAdmin: me.user.isAdmin }));
     reveal();
     $('signedOut').hidden = true;
     $('signedIn').hidden = false;
