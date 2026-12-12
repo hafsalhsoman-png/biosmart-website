@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حسابي — BioSMART</title>
+<meta name="description" content="سجّل الدخول للحصول على مفتاح ترخيص BioSMART أو لطلب باقة Pro.">
+<link rel="canonical" href="https://biosmart.zenoapp.bid/ar/account.html">
+<link rel="alternate" hreflang="en" href="https://biosmart.zenoapp.bid/account.html">
+<link rel="alternate" hreflang="ar" href="https://biosmart.zenoapp.bid/ar/account.html">
+<link rel="stylesheet" href="../css/site.css?v=11">
+<link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+</head>
+<body>
+<div class="top"><div class="wrap"><nav>
+  <a class="logo" href="index.html">bio<b>smart</b></a>
+  <a class="l" href="index.html#features">المزايا</a><a class="l" href="index.html#terminals">الأجهزة</a><a class="l" href="index.html#plans">الباقات</a><a class="l keep" href="guide.html">ابدأ الآن</a><a class="l keep" href="contact.html">تواصل معنا</a><a class="l keep lang" lang="en" hreflang="en" href="../account.html">English</a>
+  <a class="btn p" data-download href="https://github.com/hafsalhsoman-png/biosmart-releases/releases/latest">تحميل</a>
+</nav></div></div>
+
+<div class="msg bad top-error" id="error" role="alert" hidden></div>
+
+<div class="auth" id="signedOut">
+  <div class="auth-form"><div class="auth-box">
+    <span class="logo">bio<b>smart</b></span>
+    <h1 id="title">تسجيل الدخول إلى حسابك</h1>
+    <div id="googleButton"></div>
+    <p class="note" id="notReady" hidden>تسجيل الدخول عبر Google غير مفتوح بعد.</p>
+
+    <div id="emailArea">
+      <div class="or">أو</div>
+      <p class="note soon" id="emailSoon" hidden>التسجيل بالبريد الإلكتروني سيُفتح قريبًا. جديد هنا؟ استخدم Google من فضلك.</p>
+
+      <form id="loginForm" class="stack">
+        <label>البريد الإلكتروني<input type="email" name="email" required autocomplete="username"></label>
+        <label>كلمة المرور<input type="password" name="password" required autocomplete="current-password"></label>
+        <button class="btn p" type="submit">تسجيل الدخول</button>
+        <p class="links"><button type="button" data-show="forgotForm">نسيت كلمة المرور؟</button><button type="button" data-show="signupForm">إنشاء حساب</button></p>
+      </form>
+
+      <form id="signupForm" class="stack" hidden>
+        <label>اسمك<input name="name" required maxlength="80" autocomplete="name"></label>
+        <label>البريد الإلكتروني<input type="email" name="email" required autocomplete="username"></label>
+        <label>كلمة المرور<input type="password" name="password" required minlength="8" maxlength="128" autocomplete="new-password"><small>8 أحرف على الأقل.</small></label>
+        <button class="btn p" type="submit">إنشاء الحساب</button>
+        <p class="links"><button type="button" data-show="loginForm">لدي حساب بالفعل</button></p>
+      </form>
+
+      <form id="verifyForm" class="stack" hidden>
+        <p class="note">أرسلنا رمزًا من 6 أرقام إلى <b id="sentTo" dir="ltr"></b>. تفقّد البريد غير الهام أيضًا.</p>
+        <label>الرمز<input name="code" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></label>
+        <button class="btn p" type="submit">تأكيد البريد</button>
+        <p class="links"><button type="button" data-show="signupForm">رجوع</button></p>
+      </form>
+
+      <form id="forgotForm" class="stack" hidden>
+        <label>البريد الإلكتروني<input type="email" name="email" required autocomplete="username"></label>
+        <button class="btn p" type="submit">أرسل لي رمز إعادة التعيين</button>
+        <p class="links"><button type="button" data-show="loginForm">العودة لتسجيل الدخول</button></p>
+      </form>
+
+      <form id="resetForm" class="stack" hidden>
+        <p class="note">إن كان لهذا العنوان حساب، فالرمز في طريقه إليك.</p>
+        <label>الرمز<input name="code" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></label>
+        <label>كلمة المرور الجديدة<input type="password" name="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+        <button class="btn p" type="submit">احفظ كلمة المرور وسجّل الدخول</button>
+        <p class="links"><button type="button" data-show="loginForm">العودة لتسجيل الدخول</button></p>
+      </form>
+    </div>
+    <p class="note fine">بمتابعتك فإنك توافق على <a href="privacy.html"><u>سياسة الخصوصية</u></a>.</p>
+  </div></div>
+  <div class="auth-art">
+    <h2>الحضور لكل فروعك، على حاسوبك الخاص</h2>
+    <img src="../images/dashboard.png" width="1280" height="800" alt="لوحة BioSMART (بيانات تجريبية)">
+  </div>
+</div>
+
+<section class="alt account" id="signedIn" hidden><div class="wrap narrow">
+  <h2>حسابك في BioSMART</h2>
+  <p class="sub">احصل على مفتاح الترخيص المجاني، واطلب باقة Pro، وارجع إلى مفاتيحك في أي وقت.</p>
+  <div class="who"><span id="who"></span><button type="button" class="btn s" id="signOut">تسجيل الخروج</button></div>
+
+    <div class="box">
+      <h3>طلب ترخيص جديد</h3>
+      <form id="requestForm">
+        <label class="full">معرّف التثبيت (Installation ID) *<input name="installationId" required placeholder="BSM-XXXX-XXXX" maxlength="13" autocomplete="off">
+          <small>في BioSMART افتح Settings &gt; License وانسخ الـ Installation ID.</small></label>
+        <label>الشركة *<input name="company" required maxlength="120" autocomplete="organization"></label>
+        <label>الهاتف<input type="tel" name="phone" maxlength="30" autocomplete="tel"></label>
+        <label class="full">الباقة
+          <select name="plan">
+            <option value="free">Free: جهازان، 200 موظف</option>
+            <option value="pro5">Pro 5: 5 أجهزة، 500 موظف</option>
+            <option value="pro10">Pro 10: 10 أجهزة، 1,000 موظف</option>
+            <option value="pro20">Pro 20: 20 جهازًا، 2,000 موظف</option>
+            <option value="pro50">Pro 50: 50 جهازًا، 5,000 موظف</option>
+            <option value="pro100">Pro 100: 100 جهاز، 10,000 موظف</option>
+          </select></label>
+        <label class="full">ملاحظة<textarea name="note" rows="3" maxlength="500"></textarea></label>
+        <div class="full"><button class="btn p" type="submit">إرسال الطلب</button></div>
+        <div class="full msg ok" id="sent" role="status" hidden></div>
+      </form>
+    </div>
+
+    <h3 class="gap">طلباتك ومفاتيحك</h3>
+    <div id="mine"></div>
+
+    <div id="admin" hidden>
+      <h3 class="gap">Staff panel</h3>
+      <div class="stats" id="stats"></div>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="tabRequests">Requests</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="tabCreate">Create key</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="tabKeys">Keys issued</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="tabCustomers">Customers</button>
+      </div>
+
+      <div id="tabRequests" class="panel"><div id="all"></div></div>
+
+      <div id="tabCreate" class="panel box" hidden>
+        <form id="keyForm">
+          <label class="full">Installation ID *<input name="installationId" required placeholder="BSM-XXXX-XXXX" maxlength="13" autocomplete="off"></label>
+          <label>Company *<input name="company" required maxlength="120" autocomplete="off"></label>
+          <label>Phone<input name="phone" maxlength="30" autocomplete="off"></label>
+          <label>Customer email<input type="email" name="email" maxlength="254" autocomplete="off"><small>If they have an account, the key shows there.</small></label>
+          <label>Plan
+            <select name="plan"><option value="free">Free (2 / 200)</option><option value="pro5">Pro 5</option><option value="pro10">Pro 10</option><option value="pro20">Pro 20</option><option value="pro50">Pro 50</option><option value="pro100">Pro 100</option></select></label>
+          <label class="full signs">Valid until<input type="date" name="expires"><small>Empty means one year.</small></label>
+          <label class="full check signs"><input type="checkbox" name="never" value="never"> Never ends (paid plans only)</label>
+          <label class="full pastes">License key *<textarea name="key" rows="3"></textarea><small>Make it with the License Generator on your PC and paste it here.</small></label>
+          <label class="full">Note (payment, invoice number…)<input name="note" maxlength="400" autocomplete="off"></label>
+          <div class="full"><button class="btn p" type="submit">Create key</button></div>
+          <div class="full" id="newKey"></div>
+        </form>
+      </div>
+
+      <div id="tabKeys" class="panel" hidden>
+        <div class="tools"><input id="searchKeys" placeholder="Search company, ID or email"><label class="check"><input type="checkbox" id="expiring"> Ending in 60 days</label><button type="button" class="btn s" id="exportKeys">Export CSV</button></div>
+        <div class="table"><table><thead><tr><th>Company</th><th>Installation ID</th><th>Plan</th><th>Valid until</th><th></th></tr></thead><tbody id="keyRows"></tbody></table></div>
+      </div>
+
+      <div id="tabCustomers" class="panel" hidden>
+        <div class="tools"><input id="searchCustomers" placeholder="Search name or email"><button type="button" class="btn s" id="exportCustomers">Export CSV</button></div>
+        <div class="table"><table><thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Company</th><th>Plans</th></tr></thead><tbody id="customerRows"></tbody></table></div>
+      </div>
+    </div>
+</div></section>
+
+<script src="../js/account-config.js"></script>
+<script src="../js/account.js?v=5"></script>
+<script src="../js/download.js"></script>
+</body>
+</html>

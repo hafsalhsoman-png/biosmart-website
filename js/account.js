@@ -5,6 +5,24 @@
   const STORE = 'biosmart-token';
   let token = sessionStorage.getItem(STORE);
 
+  // The Arabic pages (lang="ar") show customer text in Arabic; the staff panel stays in English.
+  const AR = document.documentElement.lang === 'ar';
+  const WORDS = {
+    'Something went wrong. Please try again.': 'حدث خطأ ما. حاول مرة أخرى.',
+    'Waiting for approval': 'بانتظار الموافقة', 'Key ready': 'المفتاح جاهز', 'Not approved': 'لم تتم الموافقة',
+    'Copy key': 'نسخ المفتاح', 'Copied': 'تم النسخ',
+    'Paste it under Settings > License.': 'الصقه في Settings > License.',
+    'No requests yet.': 'لا توجد طلبات بعد.',
+    'Your key is ready below.': 'مفتاحك جاهز في الأسفل.',
+    'Request received. We will approve it and your key will appear here.': 'استلمنا طلبك. سنوافق عليه ويظهر مفتاحك هنا.',
+    'Sign in to your account': 'تسجيل الدخول إلى حسابك', 'Create your account': 'إنشاء حسابك', 'Verify your email': 'تأكيد بريدك الإلكتروني',
+    'Reset your password': 'إعادة تعيين كلمة المرور', 'Choose a new password': 'اختر كلمة مرور جديدة',
+    'Your BioSMART account': 'حسابك في BioSMART',
+    'Get your Free license key, ask for a Pro plan and find your keys again.': 'احصل على مفتاح الترخيص المجاني، واطلب باقة Pro، وارجع إلى مفاتيحك في أي وقت.',
+    'Google sign-in could not load. Check your internet connection.': 'تعذّر تحميل تسجيل الدخول عبر Google. تحقق من اتصالك بالإنترنت.',
+  };
+  const t = (text) => (AR && WORDS[text]) || text;
+
   // Everything shown is added as text, never as HTML, because customers type some of it.
   const el = (tag, props = {}, ...children) => {
     const node = Object.assign(document.createElement(tag), props);
@@ -25,7 +43,7 @@
     });
     const data = await response.json().catch(() => ({}));
     if (response.status === 401 && !path.startsWith('/api/auth/')) signOut();
-    if (!response.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+    if (!response.ok) throw new Error(data.error || t('Something went wrong. Please try again.'));
     return data;
   }
 
@@ -42,14 +60,14 @@
     const box = el('div', { className: 'box req' },
       el('div', { className: 'reqhead' },
         el('b', { textContent: `${request.planName} · ${request.installationId}` }),
-        el('span', { className: `badge ${request.status}`, textContent: STATUS[request.status] })),
+        el('span', { className: `badge ${request.status}`, textContent: t(STATUS[request.status]) })),
       el('p', { textContent: [request.company, forStaff ? request.email : null, forStaff ? request.phone : null, request.createdAt.slice(0, 10)].filter(Boolean).join(' · ') }),
       forStaff && request.note ? el('p', { textContent: request.note }) : null);
     if (request.key) {
-      const copy = el('button', { type: 'button', className: 'btn s', textContent: 'Copy key' });
-      copy.onclick = async () => { await navigator.clipboard.writeText(request.key); copy.textContent = 'Copied'; };
+      const copy = el('button', { type: 'button', className: 'btn s', textContent: t('Copy key') });
+      copy.onclick = async () => { await navigator.clipboard.writeText(request.key); copy.textContent = t('Copied'); };
       box.append(el('code', { className: 'key', textContent: request.key }),
-        el('p', { textContent: request.expires ? `Valid until ${request.expires}. Paste it under Settings > License.` : 'Paste it under Settings > License.' }), copy);
+        el('p', { textContent: request.expires ? (AR ? `صالح حتى ${request.expires}. ` : `Valid until ${request.expires}. `) + t('Paste it under Settings > License.') : t('Paste it under Settings > License.') }), copy);
     }
     if (forStaff && request.status === 'pending') {
       const key = el('textarea', { rows: 2, placeholder: 'Paste the key from the License Generator' });
@@ -70,14 +88,15 @@
     const me = await api('/api/me');
     $('signedOut').hidden = true;
     $('signedIn').hidden = false;
-    $('who').textContent = `Signed in as ${me.user.name} (${me.user.email})`;
-    $('mine').replaceChildren(...(me.requests.length ? me.requests.map((r) => card(r, false)) : [el('p', { className: 'note', textContent: 'No requests yet.' })]));
+    $('who').textContent = AR ? `تم تسجيل الدخول: ${me.user.name} (${me.user.email})` : `Signed in as ${me.user.name} (${me.user.email})`;
+    $('who').dir = 'auto';
+    $('mine').replaceChildren(...(me.requests.length ? me.requests.map((r) => card(r, false)) : [el('p', { className: 'note', textContent: t('No requests yet.') })]));
     $('admin').hidden = !me.user.isAdmin;
     // Staff work in the panel; the request form and "my keys" are for customers.
     const own = [$('requestForm').closest('.box'), $('mine'), $('mine').previousElementSibling];
     own.forEach((node) => { node.style.display = me.user.isAdmin ? 'none' : ''; });
-    document.querySelector('#signedIn h2').textContent = me.user.isAdmin ? 'BioSMART staff' : 'Your BioSMART account';
-    document.querySelector('#signedIn .sub').textContent = me.user.isAdmin ? 'Approve requests, create license keys and see your customers.' : 'Get your Free license key, ask for a Pro plan and find your keys again.';
+    document.querySelector('#signedIn h2').textContent = me.user.isAdmin ? 'BioSMART staff' : t('Your BioSMART account');
+    document.querySelector('#signedIn .sub').textContent = me.user.isAdmin ? 'Approve requests, create license keys and see your customers.' : t('Get your Free license key, ask for a Pro plan and find your keys again.');
     if (me.user.isAdmin) await loadStaff(me.canSign);
   }
 
@@ -175,7 +194,7 @@
   let pendingEmail = '';
   function show(id) {
     Object.keys(TITLES).forEach((form) => { $(form).hidden = form !== id; });
-    $('title').textContent = TITLES[id];
+    $('title').textContent = t(TITLES[id]);
     showError('');
   }
   document.querySelectorAll('[data-show]').forEach((button) => button.addEventListener('click', () => show(button.dataset.show)));
@@ -226,7 +245,7 @@
       const data = Object.fromEntries(new FormData(form));
       const request = await api('/api/requests', data);
       showError('');
-      $('sent').textContent = request.status === 'issued' ? 'Your key is ready below.' : 'Request received. We will approve it and your key will appear here.';
+      $('sent').textContent = request.status === 'issued' ? t('Your key is ready below.') : t('Request received. We will approve it and your key will appear here.');
       $('sent').hidden = false;
       form.reset();
       if (request.status === 'pending' && config.notifyKey) {
@@ -266,6 +285,6 @@
     });
     google.accounts.id.renderButton($('googleButton'), { theme: 'outline', size: 'large', text: 'continue_with' });
   };
-  script.onerror = () => showError('Google sign-in could not load. Check your internet connection.');
+  script.onerror = () => showError(t('Google sign-in could not load. Check your internet connection.'));
   document.head.append(script);
 })();

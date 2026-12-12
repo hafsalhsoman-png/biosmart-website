@@ -199,3 +199,45 @@ code{background:var(--tint);color:var(--g);padding:2px 7px;border-radius:6px;fon
 .note.center{margin-top:22px}
 @media(max-width:860px){.two-up{grid-template-columns:1fr}.stephead{flex-direction:column;align-items:flex-start}.guide-hero h1{font-size:30px}}
 .pane .split{align-items:start}
+
+/* Arabic (right to left) */
+code{direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;line-height:1.75}
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] .plan .big,html[dir=rtl] .head .name,html[dir=rtl] .auth-box h1{letter-spacing:0}
+html[dir=rtl] .logo{margin-right:0;margin-left:auto;direction:ltr}
+html[dir=rtl] nav .lang{font-weight:600;color:var(--g)}
+nav .lang{font-weight:600;color:var(--g)}
+html[dir=rtl] .box ul,html[dir=rtl] .policy ul{padding-left:0;padding-right:20px}
+html[dir=rtl] .ticks li{padding:7px 30px 7px 0}html[dir=rtl] .ticks li:before{left:auto;right:0}
+html[dir=rtl] .brand li{padding:8px 28px 8px 0}html[dir=rtl] .brand li:before{left:auto;right:2px}
+html[dir=rtl] th,html[dir=rtl] td,html[dir=rtl] .split h2,html[dir=rtl] .stephead h2,html[dir=rtl] .stephead .sub,html[dir=rtl] .auth-art h2,html[dir=rtl] form.stack{text-align:right}
+html[dir=rtl] .how{padding-left:0;padding-right:22px}html[dir=rtl] .how li{padding:5px 4px 5px 0}
+html[dir=rtl] .flow b{margin-right:0;margin-left:8px}
+html[dir=rtl] .auth-art{padding:56px 56px 0 0}
+html[dir=rtl] .auth-art h2{padding-right:0;padding-left:40px}
+html[dir=rtl] .auth-art img{border-radius:0 14px 0 0;box-shadow:10px -10px 50px #0005}
+html[dir=rtl] input[type=email],html[dir=rtl] input[type=tel],html[dir=rtl] input[type=password],html[dir=rtl] input[name=installationId],html[dir=rtl] input[name=code]{direction:ltr;text-align:right}
+html[dir=rtl] #admin{direction:ltr;text-align:left}
+html[dir=rtl] .hp{left:auto;right:-9999px}
+@media(max-width:860px){html[dir=rtl] .flow{align-items:flex-end}}
+
+/* phones: logo on one line, links on a second row */
+@media(max-width:860px){
+  .logo{white-space:nowrap;flex:none}
+  .top nav{flex-wrap:wrap;height:auto;padding:10px 0 8px;gap:6px 18px}
+  .top nav .logo{order:1;font-size:24px}
+  .top nav .btn{order:2;padding:9px 18px;font-size:14px;white-space:nowrap}
+  .top nav .l{order:3;white-space:nowrap;font-size:14px}
+  .top nav .logo{margin-right:auto}
+  html[dir=rtl] .top nav .logo{margin-right:0;margin-left:auto}
+  html{scroll-padding-top:110px}
+  .auth{min-height:0}
+}
+@media(max-width:860px){
+  .top nav::after{content:"";order:3;flex-basis:100%;height:0}
+  .top nav .l{order:4}
+  .top nav .logo,html[dir=rtl] .top nav .logo{margin:0}
+  .top nav .btn{margin-left:auto}
+  html[dir=rtl] .top nav .btn{margin-left:0;margin-right:auto}
+  .top nav{padding:12px 0 10px;gap:8px 20px}
+}

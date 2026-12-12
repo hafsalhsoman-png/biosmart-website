@@ -9,7 +9,9 @@
     if (!installer) return;
     document.querySelectorAll('a[data-download]').forEach((link) => { link.href = installer.browser_download_url; });
     const note = document.getElementById('version');
-    if (note) note.textContent = ` Latest version ${release.tag_name.replace(/^v/, '')}, ${Math.round(installer.size / 1048576)} MB.`;
+    const version = release.tag_name.replace(/^v/, '');
+    const mb = Math.round(installer.size / 1048576);
+    if (note) note.textContent = document.documentElement.lang === 'ar' ? ` أحدث إصدار ${version}، ${mb} ميغابايت.` : ` Latest version ${version}, ${mb} MB.`;
   } catch {
     // Offline or blocked: the releases page link stays.
   }
