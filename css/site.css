@@ -195,3 +195,4 @@ code{background:var(--tint);color:var(--g);padding:2px 7px;border-radius:6px;fon
 .center{text-align:center}
 .note.center{margin-top:22px}
 @media(max-width:860px){.two-up{grid-template-columns:1fr}.stephead{flex-direction:column;align-items:flex-start}.guide-hero h1{font-size:30px}}
+.pane .split{align-items:start}
