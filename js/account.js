@@ -3,7 +3,19 @@
   const config = window.BIOSMART_ACCOUNT;
   const $ = (id) => document.getElementById(id);
   const STORE = 'biosmart-token';
-  let token = sessionStorage.getItem(STORE);
+  // The sign-in is kept for as long as it is valid (Google sign-ins last about an hour, email sign-ins 7 days),
+  // so other tabs and later visits know you are signed in. Sign out removes it.
+  const EXP = 'biosmart-token-exp';
+  const forget = () => { for (const k of [STORE, EXP, 'biosmart-user']) { localStorage.removeItem(k); sessionStorage.removeItem(k); } };
+  const remember = (value) => {
+    let expires = Date.now() + 3_600_000;
+    if (value.startsWith('sess_')) expires = Date.now() + 7 * 86_400_000 - 3_600_000;
+    else { try { expires = JSON.parse(atob(value.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).exp * 1000; } catch { /* keeps the one hour */ } }
+    localStorage.setItem(STORE, value);
+    localStorage.setItem(EXP, String(expires));
+  };
+  let token = localStorage.getItem(STORE);
+  if (token && Number(localStorage.getItem(EXP) || 0) && Number(localStorage.getItem(EXP)) <= Date.now()) { forget(); token = null; }
 
   // The Arabic pages (lang="ar") show customer text in Arabic; the staff panel stays in English.
   const AR = document.documentElement.lang === 'ar';
@@ -53,8 +65,7 @@
   function signOut() {
     reveal();
     token = null;
-    sessionStorage.removeItem(STORE);
-    sessionStorage.removeItem('biosmart-user');
+    forget();
     $('signedIn').hidden = true;
     $('signedOut').hidden = false;
   }
@@ -92,7 +103,7 @@
   async function load() {
     const me = await api('/api/me');
     // Remembered for this tab, so the other pages can say who is signed in.
-    sessionStorage.setItem('biosmart-user', JSON.stringify({ name: me.user.name, email: me.user.email, isAdmin: me.user.isAdmin }));
+    localStorage.setItem('biosmart-user', JSON.stringify({ name: me.user.name, email: me.user.email, isAdmin: me.user.isAdmin }));
     reveal();
     $('signedOut').hidden = true;
     $('signedIn').hidden = false;
@@ -295,7 +306,7 @@ On the BioSMART sign-in page choose "Forgot password?", then "Ask BioSMART suppo
   }
   async function signedInWith({ token: session }, form) {
     token = session;
-    sessionStorage.setItem(STORE, token);
+    remember(token);
     form.reset();
     await load();
   }
@@ -360,7 +371,7 @@ On the BioSMART sign-in page choose "Forgot password?", then "Ask BioSMART suppo
       client_id: config.googleClientId,
       callback: ({ credential }) => {
         token = credential;
-        sessionStorage.setItem(STORE, token);
+        remember(token);
         load().catch((err) => showError(err.message));
       },
     });

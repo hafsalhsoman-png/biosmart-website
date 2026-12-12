@@ -1,10 +1,12 @@
-// Shows who is signed in: when this browser tab holds a sign-in, the "Sign in" links say "My account" (or your name).
+// Shows who is signed in: when this browser holds a sign-in, the "Sign in" links say "My account" (or your name).
 // Pages call this right after the header, so the text is right from the first paint.
 (() => {
-  if (!sessionStorage.getItem('biosmart-token')) return;
+  // Signed in: a saved sign-in that has not run out (Google ones last about an hour, email ones 7 days).
+  const expires = Number(localStorage.getItem('biosmart-token-exp') || 0);
+  if (!localStorage.getItem('biosmart-token') || (expires && expires <= Date.now())) return;
   const arabic = document.documentElement.lang === 'ar';
   let who = null;
-  try { who = JSON.parse(sessionStorage.getItem('biosmart-user') || 'null'); } catch { who = null; }
+  try { who = JSON.parse(localStorage.getItem('biosmart-user') || 'null'); } catch { who = null; }
   const first = who?.name ? String(who.name).split(/\s+/)[0].slice(0, 16) : '';
   const label = first || (arabic ? 'حسابي' : 'My account');
   const apply = () => document.querySelectorAll('a[href$="account.html"]:not(.signedin)').forEach((link) => {
