@@ -257,3 +257,19 @@ html[dir=rtl] .hp{left:auto;right:-9999px}
 .staffnav hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
 .staffmain{min-width:0}
 @media(max-width:860px){.staff{grid-template-columns:1fr}.staffnav{flex-direction:row;flex-wrap:wrap;position:static;padding:8px}.staffnav button{width:auto;padding:8px 12px}.staffnav hr{display:none}}
+
+/* staff panel: the side menu is a <nav>, so undo the top bar's nav rules */
+.account nav.staffnav,nav.staffnav{height:auto;align-items:stretch;gap:2px;font-size:14px;padding:12px;box-shadow:0 1px 2px #1018280d}
+.staffnav .grp{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a93a5;padding:12px 12px 4px}
+.staffnav .grp:first-child{padding-top:2px}
+.staffnav button{padding:9px 12px}
+.staffnav button svg{flex:none;opacity:.75}
+.staffnav button[aria-selected=true] svg{opacity:1}
+.staffnav hr{display:none}
+#admin>h3.gap{font-size:22px;margin:8px 0 18px}
+.staffmain .stats{gap:14px;margin-bottom:20px}
+.staffmain .stat{padding:16px 18px;border-radius:14px}
+.staffmain .stat b{font-size:26px}
+.staffmain .panel>.box,.staffmain .panel.box{border-radius:14px}
+.staffmain .req{border-radius:14px}
+@media(max-width:860px){.staffnav .grp{display:none}nav.staffnav{padding:8px}}
