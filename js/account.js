@@ -102,12 +102,13 @@
 
   // ---------------------------------------------------------------- staff panel
 
-  let staff = { requests: [], customers: [] };
+  let staff = { requests: [], customers: [], downloads: [] };
   const endsIn = (r) => (r.expires ? Math.round((Date.parse(r.expires) - Date.now()) / 86400000) : null);
 
   async function loadStaff(canSign) {
-    const [all, people] = await Promise.all([api('/api/admin/requests'), api('/api/admin/customers')]);
-    staff = { requests: all.requests, customers: people.customers };
+    // The downloads list needs the newest service; if it is not there yet, the rest of the panel still works.
+    const [all, people, saved] = await Promise.all([api('/api/admin/requests'), api('/api/admin/customers'), api('/api/admin/downloads').catch(() => ({ downloads: [] }))]);
+    staff = { requests: all.requests, customers: people.customers, downloads: saved.downloads };
     document.querySelectorAll('.signs').forEach((n) => { n.hidden = !canSign; });
     document.querySelectorAll('.pastes').forEach((n) => { n.hidden = canSign; });
     $('keyForm').elements.key.required = !canSign;
@@ -115,6 +116,7 @@
     const stat = (value, label) => el('div', { className: 'stat' }, el('b', { textContent: value }), el('span', { textContent: label }));
     $('stats').replaceChildren(
       stat(staff.customers.length, 'Customers'),
+      stat(staff.downloads.length, 'Downloads'),
       stat(staff.requests.filter((r) => r.status === 'pending').length, 'Waiting'),
       stat(issued.length, 'Keys issued'),
       stat(issued.filter((r) => endsIn(r) !== null && endsIn(r) <= 60).length, 'Ending soon'));
@@ -122,6 +124,7 @@
     $('all').replaceChildren(...(open.length ? open.map((r) => card(r, true)) : [el('p', { className: 'note', textContent: 'No requests waiting.' })]));
     drawKeys();
     drawCustomers();
+    drawDownloads();
   }
 
   const matches = (query, ...values) => values.join(' ').toLowerCase().includes(query.trim().toLowerCase());
@@ -141,6 +144,10 @@
       return [r.company, r.installationId, r.planName, r.expires ?? 'Never', copy];
     });
   }
+  const shownDownloads = () => staff.downloads.filter((d) => matches($('searchDownloads').value, d.name, d.company, d.email, d.phone));
+  function drawDownloads() {
+    rows('downloadRows', shownDownloads(), (d) => [d.at.slice(0, 16).replace('T', ' '), d.name, d.company, d.email, d.phone, d.language === 'ar' ? 'Arabic' : 'English']);
+  }
   function drawCustomers() {
     rows('customerRows', shownCustomers(), (c) => [c.name, c.email, c.joined.slice(0, 10), c.company, c.plans]);
   }
@@ -157,6 +164,9 @@
   $('searchKeys').oninput = drawKeys;
   $('expiring').onchange = drawKeys;
   $('searchCustomers').oninput = drawCustomers;
+  $('searchDownloads').oninput = drawDownloads;
+  $('exportDownloads').onclick = () => exportCsv('biosmart-downloads.csv', ['Date', 'Name', 'Company', 'Email', 'Phone', 'Page'],
+    shownDownloads().map((d) => [d.at, d.name, d.company, d.email, d.phone, d.language === 'ar' ? 'Arabic' : 'English']));
   $('exportKeys').onclick = () => exportCsv('biosmart-keys.csv', ['Company', 'Installation ID', 'Plan', 'Valid until', 'Email', 'Phone', 'Note', 'Key'],
     shownKeys().map((r) => [r.company, r.installationId, r.planName, r.expires ?? 'Never', r.email, r.phone, r.note, r.key]));
   $('exportCustomers').onclick = () => exportCsv('biosmart-customers.csv', ['Name', 'Email', 'Joined', 'Company', 'Plans'],

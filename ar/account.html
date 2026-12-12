@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://biosmart.zenoapp.bid/ar/account.html">
 <link rel="alternate" hreflang="en" href="https://biosmart.zenoapp.bid/account.html">
 <link rel="alternate" hreflang="ar" href="https://biosmart.zenoapp.bid/ar/account.html">
-<link rel="stylesheet" href="../css/site.css?v=12">
+<link rel="stylesheet" href="../css/site.css?v=14">
 <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
 </head>
 <body>
@@ -112,6 +112,7 @@
         <button type="button" role="tab" aria-selected="false" data-tab="tabCreate">Create key</button>
         <button type="button" role="tab" aria-selected="false" data-tab="tabKeys">Keys issued</button>
         <button type="button" role="tab" aria-selected="false" data-tab="tabCustomers">Customers</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="tabDownloads">Downloads</button>
       </div>
 
       <div id="tabRequests" class="panel"><div id="all"></div></div>
@@ -142,11 +143,16 @@
         <div class="tools"><input id="searchCustomers" placeholder="Search name or email"><button type="button" class="btn s" id="exportCustomers">Export CSV</button></div>
         <div class="table"><table><thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Company</th><th>Plans</th></tr></thead><tbody id="customerRows"></tbody></table></div>
       </div>
+
+      <div id="tabDownloads" class="panel" hidden>
+        <div class="tools"><input id="searchDownloads" placeholder="Search name, company, email or phone"><button type="button" class="btn s" id="exportDownloads">Export CSV</button></div>
+        <div class="table"><table><thead><tr><th>Date</th><th>Name</th><th>Company</th><th>Email</th><th>Phone</th><th>Page</th></tr></thead><tbody id="downloadRows"></tbody></table></div>
+      </div>
     </div>
 </div></section>
 
 <script src="../js/account-config.js"></script>
-<script src="../js/account.js?v=5"></script>
+<script src="../js/account.js?v=6"></script>
 <script src="../js/download.js?v=2"></script>
 </body>
 </html>

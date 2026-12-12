@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://biosmart.zenoapp.bid/download.html">
 <link rel="alternate" hreflang="en" href="https://biosmart.zenoapp.bid/download.html">
 <link rel="alternate" hreflang="ar" href="https://biosmart.zenoapp.bid/ar/download.html">
-<link rel="stylesheet" href="css/site.css?v=12">
+<link rel="stylesheet" href="css/site.css?v=14">
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 </head>
 <body>
@@ -20,6 +20,7 @@
 <section class="alt"><div class="wrap">
   <h2>Download BioSMART</h2>
   <p class="sub">Enter your details and the download starts right away. Free for 2 terminals and 200 employees.</p>
+  <p class="vers" id="dlVersion" role="status">Checking the latest version…</p>
   <div class="narrow">
     <div class="box">
       <form id="dlForm" action="https://api.staticforms.xyz/submit" method="post">
@@ -30,8 +31,9 @@
         <label>Company<input name="company" maxlength="100" autocomplete="organization"></label>
         <label>Email *<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
         <label>Phone *<input type="tel" name="phone" required maxlength="30" autocomplete="tel"></label>
+        <label class="full check"><input type="checkbox" name="agree" value="Agreed to terms and privacy policy" required> <span>I agree to the <a href="terms.html" target="_blank" rel="noopener"><u>terms of use</u></a> and the <a href="privacy.html" target="_blank" rel="noopener"><u>privacy policy</u></a> *</span></label>
         <input type="hidden" name="message" value="Downloaded BioSMART (English page)">
-        <div class="full"><button class="btn p" type="submit">Download now</button><p class="note">64-bit Windows 10 or 11.<span id="version"></span></p><p class="note">By continuing you agree to our <a href="privacy.html"><u>privacy policy</u></a>.</p></div>
+        <div class="full"><button class="btn p" type="submit">Download now</button><p class="note">64-bit Windows 10 or 11.</p></div>
         <div class="full msg" id="formMessage" role="status" hidden></div>
       </form>
     </div>
@@ -48,30 +50,33 @@
     <nav aria-label="Help"><h4>Help</h4><a href="guide.html">Getting started</a><a href="index.html#faq">FAQ</a><a href="index.html#custom">Custom solutions</a><a href="contact.html">Contact us</a><a href="account.html">Sign in / get a key</a></nav>
     <div><h4>Get started</h4><a class="btn p" href="download.html">Download free</a><a class="demo" href="contact.html">Request a demo</a></div>
   </div>
-  <div class="bar"><span>© 2026 BioSMART. All product names and trademarks belong to their respective owners.</span><span><a href="privacy.html">Privacy policy</a> · <a href="#">Back to top ↑</a></span></div>
+  <div class="bar"><span>© 2026 BioSMART. All product names and trademarks belong to their respective owners.</span><span><a href="terms.html">Terms of use</a> · <a href="privacy.html">Privacy policy</a> · <a href="#">Back to top ↑</a></span></div>
 </div></footer>
 
+<script src="js/account-config.js"></script>
+<script src="js/download.js?v=2"></script>
 <script>
   const form = document.getElementById('dlForm');
   const message = document.getElementById('formMessage');
+  window.biosmartInstaller.then((info) => { document.getElementById('dlVersion').textContent = info ? 'Version ' + info.version + ' · ' + info.mb + ' MB · Windows 10 / 11' : 'The latest version is downloaded'; });
   const FALLBACK = 'https://github.com/hafsalhsoman-png/biosmart-releases/releases/latest';
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const button = form.querySelector('button');
     button.disabled = true;
     button.textContent = 'Preparing…';
-    let saved = true;
-    try {
-      const response = await fetch(form.action, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || result.success === false) saved = false;
-    } catch {
-      saved = false;
-    }
+    const data = Object.fromEntries(new FormData(form));
+    const config = window.BIOSMART_ACCOUNT || {};
+    // Saved to the staff list (our service) and also emailed to us; either one counts.
+    const toList = config.api
+      ? fetch(config.api + '/api/download', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: data.name, company: data.company, email: data.email, phone: data.phone, language: document.documentElement.lang }),
+      }).then((r) => r.ok).catch(() => false)
+      : Promise.resolve(false);
+    const toMail = fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+      .then(async (r) => r.ok && (await r.json().catch(() => ({}))).success !== false).catch(() => false);
+    const saved = (await Promise.all([toList, toMail])).some(Boolean);
     const info = await window.biosmartInstaller;
     const url = info ? info.url : FALLBACK;
     message.className = 'full msg ' + (saved ? 'ok' : 'bad');
@@ -88,6 +93,6 @@
     window.location.href = url;
   });
 </script>
-<script src="js/download.js?v=2"></script>
+
 </body>
 </html>

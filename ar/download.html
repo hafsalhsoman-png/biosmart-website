@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://biosmart.zenoapp.bid/ar/download.html">
 <link rel="alternate" hreflang="en" href="https://biosmart.zenoapp.bid/download.html">
 <link rel="alternate" hreflang="ar" href="https://biosmart.zenoapp.bid/ar/download.html">
-<link rel="stylesheet" href="../css/site.css?v=12">
+<link rel="stylesheet" href="../css/site.css?v=14">
 <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
 </head>
 <body>
@@ -18,26 +18,22 @@
 </nav></div></div>
 
 <section class="alt"><div class="wrap">
-  <h2>تواصل معنا</h2>
-  <p class="sub">اطلب عرضًا تجريبيًا أو سعرًا أو مساعدة في أجهزتك.</p>
+  <h2>حمّل BioSMART</h2>
+  <p class="sub">اكتب بياناتك وسيبدأ التحميل مباشرة. مجاني لجهازين و200 موظف.</p>
+  <p class="vers" id="dlVersion" role="status">جارٍ التحقق من أحدث إصدار…</p>
   <div class="narrow">
     <div class="box">
-      <form id="contactForm" action="https://api.staticforms.xyz/submit" method="post">
+      <form id="dlForm" action="https://api.staticforms.xyz/submit" method="post">
         <input type="hidden" name="accessKey" value="sf_h8gc02d78g0d3i6ccmjjk139">
-        <input type="hidden" name="subject" value="BioSMART website enquiry (Arabic page)">
+        <input type="hidden" name="subject" value="BioSMART download (Arabic page)">
         <input class="hp" type="text" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label>الاسم *<input name="name" required maxlength="80" autocomplete="name"></label>
         <label>الشركة<input name="company" maxlength="100" autocomplete="organization"></label>
         <label>البريد الإلكتروني *<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
         <label>الهاتف *<input type="tel" name="phone" required maxlength="30" autocomplete="tel"></label>
-        <label class="full">أحتاج إلى
-          <select name="need"><option value="Demo">عرض تجريبي</option><option value="Price">سعر</option><option value="Custom solution">حل مخصص</option><option value="Support">دعم فني</option></select>
-        </label>
-        <label class="full">عدد أجهزة البصمة
-          <select name="terminals"><option value="1 or 2">1 أو 2</option><option value="3 to 5">من 3 إلى 5</option><option value="6 to 10">من 6 إلى 10</option><option value="More than 10">أكثر من 10</option><option value="Not sure yet">لست متأكدًا بعد</option></select>
-        </label>
-        <label class="full">رسالتك *<textarea name="message" rows="5" required maxlength="2000"></textarea></label>
-        <div class="full"><button class="btn p" type="submit">إرسال الرسالة</button></div>
+        <label class="full check"><input type="checkbox" name="agree" value="Agreed to terms and privacy policy" required> <span>أوافق على <a href="terms.html" target="_blank" rel="noopener"><u>شروط الاستخدام</u></a> و<a href="privacy.html" target="_blank" rel="noopener"><u>سياسة الخصوصية</u></a> *</span></label>
+        <input type="hidden" name="message" value="Downloaded BioSMART (Arabic page)">
+        <div class="full"><button class="btn p" type="submit">حمّل الآن</button><p class="note">يتطلب Windows 10 أو 11 (64 بت).</p></div>
         <div class="full msg" id="formMessage" role="status" hidden></div>
       </form>
     </div>
@@ -54,39 +50,49 @@
     <nav aria-label="المساعدة"><h4>المساعدة</h4><a href="guide.html">ابدأ الآن</a><a href="index.html#faq">الأسئلة الشائعة</a><a href="index.html#custom">حلول مخصصة</a><a href="contact.html">تواصل معنا</a><a href="account.html">تسجيل الدخول / الحصول على مفتاح</a></nav>
     <div><h4>ابدأ</h4><a class="btn p" href="download.html">حمّل مجانًا</a><a class="demo" href="contact.html">اطلب عرضًا تجريبيًا</a></div>
   </div>
-  <div class="bar"><span>© 2026 BioSMART. جميع أسماء المنتجات والعلامات التجارية ملك لأصحابها.</span><span><a href="privacy.html">سياسة الخصوصية</a> · <a href="#">أعلى الصفحة ↑</a></span></div>
+  <div class="bar"><span>© 2026 BioSMART. جميع أسماء المنتجات والعلامات التجارية ملك لأصحابها.</span><span><a href="terms.html">شروط الاستخدام</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="#">أعلى الصفحة ↑</a></span></div>
 </div></footer>
 
+<script src="../js/account-config.js"></script>
+<script src="../js/download.js?v=2"></script>
 <script>
-  const form = document.getElementById('contactForm');
+  const form = document.getElementById('dlForm');
   const message = document.getElementById('formMessage');
-  if (new URLSearchParams(location.search).get('need') === 'custom') form.elements.need.value = 'Custom solution';
+  window.biosmartInstaller.then((info) => { document.getElementById('dlVersion').textContent = info ? 'الإصدار ' + info.version + ' · ' + info.mb + ' ميغابايت' : 'أحدث إصدار متاح عند التحميل'; });
+  const FALLBACK = 'https://github.com/hafsalhsoman-png/biosmart-releases/releases/latest';
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const button = form.querySelector('button');
     button.disabled = true;
-    button.textContent = 'جارٍ الإرسال…';
-    message.hidden = true;
-    try {
-      const response = await fetch(form.action, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || result.success === false) throw new Error('not sent');
-      message.className = 'full msg ok';
-      message.textContent = 'شكرًا لك. تم إرسال رسالتك وسنتواصل معك.';
-      form.reset();
-    } catch {
-      message.className = 'full msg bad';
-      message.textContent = 'تعذّر إرسال رسالتك. حاول مرة أخرى لاحقًا.';
-    }
+    button.textContent = 'جارٍ التحضير…';
+    const data = Object.fromEntries(new FormData(form));
+    const config = window.BIOSMART_ACCOUNT || {};
+    // Saved to the staff list (our service) and also emailed to us; either one counts.
+    const toList = config.api
+      ? fetch(config.api + '/api/download', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: data.name, company: data.company, email: data.email, phone: data.phone, language: document.documentElement.lang }),
+      }).then((r) => r.ok).catch(() => false)
+      : Promise.resolve(false);
+    const toMail = fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+      .then(async (r) => r.ok && (await r.json().catch(() => ({}))).success !== false).catch(() => false);
+    const saved = (await Promise.all([toList, toMail])).some(Boolean);
+    const info = await window.biosmartInstaller;
+    const url = info ? info.url : FALLBACK;
+    message.className = 'full msg ' + (saved ? 'ok' : 'bad');
+    message.textContent = (saved ? 'شكرًا لك. بدأ التحميل. إن لم يبدأ فاستخدم هذا الرابط.' : 'تعذّر حفظ بياناتك، لكن التحميل سيبدأ الآن.') + ' ';
+    const link = document.createElement('a');
+    link.href = url;
+    link.textContent = 'رابط التحميل';
+    link.style.textDecoration = 'underline';
+    message.append(link);
     message.hidden = false;
     button.disabled = false;
-    button.textContent = 'إرسال الرسالة';
+    button.textContent = 'حمّل الآن';
+    if (saved) form.reset();
+    window.location.href = url;
   });
 </script>
-<script src="../js/download.js?v=2"></script>
+
 </body>
 </html>
