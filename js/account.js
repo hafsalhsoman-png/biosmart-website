@@ -94,6 +94,7 @@
     $('admin').hidden = !me.user.isAdmin;
     // The staff panel has a side menu and needs the full width; the customer view stays narrow.
     document.querySelector('#signedIn .wrap').classList.toggle('narrow', !me.user.isAdmin);
+    $('signedIn').classList.toggle('staffview', me.user.isAdmin);
     // Staff work in the panel; the request form and "my keys" are for customers.
     const own = [$('requestForm').closest('.box'), $('mine'), $('mine').previousElementSibling];
     own.forEach((node) => { node.style.display = me.user.isAdmin ? 'none' : ''; });

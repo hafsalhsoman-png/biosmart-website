@@ -273,3 +273,9 @@ html[dir=rtl] .hp{left:auto;right:-9999px}
 .staffmain .panel>.box,.staffmain .panel.box{border-radius:14px}
 .staffmain .req{border-radius:14px}
 @media(max-width:860px){.staffnav .grp{display:none}nav.staffnav{padding:8px}}
+
+/* staff view: no big title, so the panel starts right under the header */
+.staffview{padding:22px 0 48px}
+.staffview h2,.staffview>.wrap>.sub,.staffview #admin>h3.gap{display:none}
+.staffview .who{margin-bottom:16px}
+.staffview .staffnav{top:80px}
