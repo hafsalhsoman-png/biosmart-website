@@ -47,7 +47,11 @@
     return data;
   }
 
+  // A saved sign-in hides the login form until it is checked (see the first script in the page), so it does not flash.
+  const reveal = () => document.documentElement.classList.remove('has-token');
+
   function signOut() {
+    reveal();
     token = null;
     sessionStorage.removeItem(STORE);
     $('signedIn').hidden = true;
@@ -86,6 +90,7 @@
 
   async function load() {
     const me = await api('/api/me');
+    reveal();
     $('signedOut').hidden = true;
     $('signedIn').hidden = false;
     $('who').textContent = AR ? `تم تسجيل الدخول: ${me.user.name} (${me.user.email})` : `Signed in as ${me.user.name} (${me.user.email})`;
@@ -334,12 +339,14 @@ On the BioSMART sign-in page choose "Forgot password?", then "Ask BioSMART suppo
   });
 
   if (!config.api) {
+    reveal();
     $('notReady').hidden = false;
     return;
   }
   // Until the service can send codes, say so above the email form.
   fetch(config.api + '/api/config').then((r) => r.json()).then((c) => { $('emailSoon').hidden = c.emailEnabled; }).catch(() => {});
-  if (token) load().catch((err) => showError(err.message));
+  if (token) load().catch((err) => { reveal(); showError(err.message); });
+  else reveal();
   if (!config.googleClientId) {
     $('notReady').hidden = false;
     return;

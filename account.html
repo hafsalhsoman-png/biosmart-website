@@ -11,6 +11,8 @@
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 </head>
 <body>
+<script>if (sessionStorage.getItem('biosmart-token')) document.documentElement.classList.add('has-token');</script>
+<style>#signedOut{display:grid}.has-token #signedOut{display:none}.loadingnote{display:none}.has-token .loadingnote{display:block;padding:90px 0;text-align:center;color:var(--mut)}</style>
 <div class="top"><div class="wrap"><nav>
   <a class="logo" href="index.html">bio<b>smart</b></a>
   <a class="l" href="index.html#features">Features</a><a class="l" href="index.html#terminals">Terminals</a><a class="l" href="index.html#plans">Plans</a><a class="l keep" href="guide.html">Get started</a><a class="l keep" href="contact.html">Contact us</a><a class="l keep lang" lang="ar" hreflang="ar" href="ar/account.html">العربية</a>
@@ -18,6 +20,8 @@
 </nav></div></div>
 
 <div class="msg bad top-error" id="error" role="alert" hidden></div>
+
+<p class="loadingnote" role="status">Loading…</p>
 
 <div class="auth" id="signedOut">
   <div class="auth-form"><div class="auth-box">
@@ -172,7 +176,7 @@
 </div></section>
 
 <script src="js/account-config.js"></script>
-<script src="js/account.js?v=11"></script>
+<script src="js/account.js?v=12"></script>
 <script src="js/download.js?v=2"></script>
 </body>
 </html>
