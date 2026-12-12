@@ -92,6 +92,8 @@
     $('who').dir = 'auto';
     $('mine').replaceChildren(...(me.requests.length ? me.requests.map((r) => card(r, false)) : [el('p', { className: 'note', textContent: t('No requests yet.') })]));
     $('admin').hidden = !me.user.isAdmin;
+    // The staff panel has a side menu and needs the full width; the customer view stays narrow.
+    document.querySelector('#signedIn .wrap').classList.toggle('narrow', !me.user.isAdmin);
     // Staff work in the panel; the request form and "my keys" are for customers.
     const own = [$('requestForm').closest('.box'), $('mine'), $('mine').previousElementSibling];
     own.forEach((node) => { node.style.display = me.user.isAdmin ? 'none' : ''; });
@@ -122,6 +124,9 @@
       stat(issued.filter((r) => endsIn(r) !== null && endsIn(r) <= 60).length, 'Ending soon'));
     const open = staff.requests.filter((r) => r.status === 'pending');
     $('all').replaceChildren(...(open.length ? open.map((r) => card(r, true)) : [el('p', { className: 'note', textContent: 'No requests waiting.' })]));
+    const waiting = staff.requests.filter((r) => r.status === 'pending').length;
+    $('navWaiting').textContent = waiting;
+    $('navWaiting').hidden = waiting === 0;
     drawKeys();
     drawCustomers();
     drawDownloads();
@@ -218,6 +223,14 @@ On the BioSMART sign-in page choose "Forgot password?", then "Ask BioSMART suppo
   document.querySelectorAll('[data-tab]').forEach((tab) => tab.addEventListener('click', () => {
     document.querySelectorAll('[data-tab]').forEach((t) => { t.setAttribute('aria-selected', t === tab); $(t.dataset.tab).hidden = t !== tab; });
   }));
+  // "Valid until" starts as one year from today, and goes back to that after a key is made.
+  const oneYear = () => { const d = new Date(); d.setFullYear(d.getFullYear() + 1); return d.toISOString().slice(0, 10); };
+  const untilInput = $('keyForm').elements.expires;
+  const neverBox = $('keyForm').elements.never;
+  untilInput.defaultValue = oneYear();
+  untilInput.value = untilInput.defaultValue;
+  neverBox.addEventListener('change', () => { untilInput.disabled = neverBox.checked; });
+  $('keyForm').addEventListener('reset', () => setTimeout(() => { untilInput.disabled = false; untilInput.value = oneYear(); }));
   $('keyForm').addEventListener('submit', async (event) => {
     event.preventDefault();
     const form = event.target;

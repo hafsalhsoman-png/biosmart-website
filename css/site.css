@@ -245,3 +245,15 @@ html[dir=rtl] .hp{left:auto;right:-9999px}
 .vers{display:table;text-align:center;margin:-18px auto 26px;background:var(--tint);color:var(--g);font-weight:700;font-size:15px;padding:7px 18px;border-radius:99px}
 .reqs{margin-top:20px}.reqs li{margin-bottom:6px}
 .policy{line-height:1.75}.policy h2{text-align:left}html[dir=rtl] .policy h2{text-align:right}.policy .sub{text-align:left;margin:0 0 22px}html[dir=rtl] .policy .sub{text-align:right}.policy h3{margin:30px 0 8px}.policy li{margin-bottom:6px}.policy .box h3{margin-top:0}
+
+/* staff panel: side navigation */
+.staff{display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px;align-items:start}
+.staffnav{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;position:sticky;top:84px}
+.staffnav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;border-radius:9px;padding:10px 12px;font:600 14px inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+.staffnav button:hover{background:var(--bg)}
+.staffnav button[aria-selected=true]{background:var(--g);color:#fff}
+.staffnav .count{margin-left:auto;font-style:normal;font-size:12px;background:#fff4d6;color:#8a5a00;border-radius:99px;padding:0 8px}
+.staffnav button[aria-selected=true] .count{background:rgba(255,255,255,.28);color:#fff}
+.staffnav hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.staffmain{min-width:0}
+@media(max-width:860px){.staff{grid-template-columns:1fr}.staffnav{flex-direction:row;flex-wrap:wrap;position:static;padding:8px}.staffnav button{width:auto;padding:8px 12px}.staffnav hr{display:none}}
