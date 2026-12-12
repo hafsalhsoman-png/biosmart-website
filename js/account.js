@@ -125,6 +125,7 @@
     drawKeys();
     drawCustomers();
     drawDownloads();
+    drawResets();
   }
 
   const matches = (query, ...values) => values.join(' ').toLowerCase().includes(query.trim().toLowerCase());
@@ -165,6 +166,49 @@
   $('expiring').onchange = drawKeys;
   $('searchCustomers').oninput = drawCustomers;
   $('searchDownloads').oninput = drawDownloads;
+
+  // Password reset: a customer's challenge code in, a signed reset code out.
+  let resetMade = null;
+  let lookedAt = '';
+  async function lookAtChallenge() {
+    const challenge = $('chal').value.trim();
+    $('resetErr').hidden = true; $('resetOut').hidden = true;
+    if (challenge.length < 20) { $('resetInfo').hidden = true; $('resetGo').hidden = true; return; }
+    if (challenge === lookedAt) return;
+    lookedAt = challenge;
+    try {
+      const r = await api('/api/admin/reset/look', { challenge });
+      $('resetInfo').replaceChildren(el('div', {}, el('b', { textContent: 'Installation ' }), r.installationId),
+        el('div', {}, el('b', { textContent: 'Customer ' }), r.customer || 'Not in your issued keys. Make sure this person is who they say they are.'),
+        el('div', {}, el('b', { textContent: 'Valid for ' }), `${r.minutesLeft} more minutes, one use only`));
+      $('resetInfo').className = r.customer ? 'msg ok' : 'msg bad';
+      $('resetInfo').hidden = false; $('resetGo').hidden = false;
+    } catch (err) {
+      $('resetInfo').hidden = true; $('resetGo').hidden = true;
+      $('resetErr').textContent = err.message; $('resetErr').hidden = false;
+    }
+  }
+  async function drawResets() {
+    const { resets } = await api('/api/admin/resets').catch(() => ({ resets: [] }));
+    rows('resetRows', resets, (r) => [r.at.slice(0, 16).replace('T', ' '), r.customer || '-', r.installationId, r.note, r.by]);
+  }
+  $('chal').oninput = lookAtChallenge;
+  $('resetGo').onclick = async () => {
+    $('resetErr').hidden = true;
+    try {
+      resetMade = await api('/api/admin/reset/code', { challenge: $('chal').value.trim(), note: $('resetNote').value });
+      $('resetCode').textContent = resetMade.code;
+      $('resetOut').hidden = false;
+      drawResets();
+    } catch (err) { $('resetErr').textContent = err.message; $('resetErr').hidden = false; }
+  };
+  const copyText = async (button, text) => { await navigator.clipboard.writeText(text); const old = button.textContent; button.textContent = 'Copied'; setTimeout(() => { button.textContent = old; }, 1500); };
+  $('resetCopy').onclick = (e) => copyText(e.target, resetMade.code);
+  $('resetCopyMsg').onclick = (e) => copyText(e.target, `Your BioSMART password reset code:
+
+${resetMade.code}
+
+On the BioSMART sign-in page choose "Forgot password?", then "Ask BioSMART support". Enter your username, paste this code, and choose a new password. The code works once and only on that PC.`);
   $('exportDownloads').onclick = () => exportCsv('biosmart-downloads.csv', ['Date', 'Name', 'Company', 'Email', 'Phone', 'Page'],
     shownDownloads().map((d) => [d.at, d.name, d.company, d.email, d.phone, d.language === 'ar' ? 'Arabic' : 'English']));
   $('exportKeys').onclick = () => exportCsv('biosmart-keys.csv', ['Company', 'Installation ID', 'Plan', 'Valid until', 'Email', 'Phone', 'Note', 'Key'],
