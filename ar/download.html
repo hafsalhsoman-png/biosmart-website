@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحميل BioSMART — BioSMART</title>
+<meta name="description" content="حمّل برنامج الحضور والانصراف BioSMART لنظام Windows.">
+<link rel="canonical" href="https://biosmart.zenoapp.bid/ar/download.html">
+<link rel="alternate" hreflang="en" href="https://biosmart.zenoapp.bid/download.html">
+<link rel="alternate" hreflang="ar" href="https://biosmart.zenoapp.bid/ar/download.html">
+<link rel="stylesheet" href="../css/site.css?v=12">
+<link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+</head>
+<body>
+<div class="top"><div class="wrap"><nav>
+  <a class="logo" href="index.html">bio<b>smart</b></a>
+  <a class="l" href="index.html#features">المزايا</a><a class="l" href="index.html#terminals">الأجهزة</a><a class="l" href="index.html#reports">التقارير</a><a class="l" href="index.html#plans">الباقات</a><a class="l" href="index.html#custom">حلول مخصصة</a><a class="l" href="index.html#faq">الأسئلة الشائعة</a><a class="l keep" href="guide.html">ابدأ الآن</a><a class="l keep" href="contact.html">تواصل معنا</a><a class="l keep" href="account.html">تسجيل الدخول</a><a class="l keep lang" lang="en" hreflang="en" href="../download.html">English</a>
+  <a class="btn p" href="download.html">تحميل</a>
+</nav></div></div>
+
+<section class="alt"><div class="wrap">
+  <h2>تواصل معنا</h2>
+  <p class="sub">اطلب عرضًا تجريبيًا أو سعرًا أو مساعدة في أجهزتك.</p>
+  <div class="narrow">
+    <div class="box">
+      <form id="contactForm" action="https://api.staticforms.xyz/submit" method="post">
+        <input type="hidden" name="accessKey" value="sf_h8gc02d78g0d3i6ccmjjk139">
+        <input type="hidden" name="subject" value="BioSMART website enquiry (Arabic page)">
+        <input class="hp" type="text" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>الاسم *<input name="name" required maxlength="80" autocomplete="name"></label>
+        <label>الشركة<input name="company" maxlength="100" autocomplete="organization"></label>
+        <label>البريد الإلكتروني *<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+        <label>الهاتف *<input type="tel" name="phone" required maxlength="30" autocomplete="tel"></label>
+        <label class="full">أحتاج إلى
+          <select name="need"><option value="Demo">عرض تجريبي</option><option value="Price">سعر</option><option value="Custom solution">حل مخصص</option><option value="Support">دعم فني</option></select>
+        </label>
+        <label class="full">عدد أجهزة البصمة
+          <select name="terminals"><option value="1 or 2">1 أو 2</option><option value="3 to 5">من 3 إلى 5</option><option value="6 to 10">من 6 إلى 10</option><option value="More than 10">أكثر من 10</option><option value="Not sure yet">لست متأكدًا بعد</option></select>
+        </label>
+        <label class="full">رسالتك *<textarea name="message" rows="5" required maxlength="2000"></textarea></label>
+        <div class="full"><button class="btn p" type="submit">إرسال الرسالة</button></div>
+        <div class="full msg" id="formMessage" role="status" hidden></div>
+      </form>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div>
+      <a class="logo" href="index.html">bio<b>smart</b></a>
+      <p>برنامج حضور وانصراف بالبصمة لأجهزة ZKTeco وeSSL وBiomax. تبقى بياناتك على حاسوبك.</p>
+    </div>
+    <nav aria-label="المنتج"><h4>المنتج</h4><a href="index.html#features">المزايا</a><a href="index.html#terminals">الأجهزة</a><a href="index.html#reports">التقارير</a><a href="index.html#plans">الباقات</a></nav>
+    <nav aria-label="المساعدة"><h4>المساعدة</h4><a href="guide.html">ابدأ الآن</a><a href="index.html#faq">الأسئلة الشائعة</a><a href="index.html#custom">حلول مخصصة</a><a href="contact.html">تواصل معنا</a><a href="account.html">تسجيل الدخول / الحصول على مفتاح</a></nav>
+    <div><h4>ابدأ</h4><a class="btn p" href="download.html">حمّل مجانًا</a><a class="demo" href="contact.html">اطلب عرضًا تجريبيًا</a></div>
+  </div>
+  <div class="bar"><span>© 2026 BioSMART. جميع أسماء المنتجات والعلامات التجارية ملك لأصحابها.</span><span><a href="privacy.html">سياسة الخصوصية</a> · <a href="#">أعلى الصفحة ↑</a></span></div>
+</div></footer>
+
+<script>
+  const form = document.getElementById('contactForm');
+  const message = document.getElementById('formMessage');
+  if (new URLSearchParams(location.search).get('need') === 'custom') form.elements.need.value = 'Custom solution';
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = form.querySelector('button');
+    button.disabled = true;
+    button.textContent = 'جارٍ الإرسال…';
+    message.hidden = true;
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success === false) throw new Error('not sent');
+      message.className = 'full msg ok';
+      message.textContent = 'شكرًا لك. تم إرسال رسالتك وسنتواصل معك.';
+      form.reset();
+    } catch {
+      message.className = 'full msg bad';
+      message.textContent = 'تعذّر إرسال رسالتك. حاول مرة أخرى لاحقًا.';
+    }
+    message.hidden = false;
+    button.disabled = false;
+    button.textContent = 'إرسال الرسالة';
+  });
+</script>
+<script src="../js/download.js?v=2"></script>
+</body>
+</html>
