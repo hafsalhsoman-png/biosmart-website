@@ -222,7 +222,10 @@ On the BioSMART sign-in page choose "Forgot password?", then "Ask BioSMART suppo
   $('exportCustomers').onclick = () => exportCsv('biosmart-customers.csv', ['Name', 'Email', 'Joined', 'Company', 'Plans'],
     shownCustomers().map((c) => [c.name, c.email, c.joined.slice(0, 10), c.company, c.plans]));
   document.querySelectorAll('[data-tab]').forEach((tab) => tab.addEventListener('click', () => {
+    // Pages differ in height; keep the view where it was so the menu does not jump.
+    const y = window.scrollY;
     document.querySelectorAll('[data-tab]').forEach((t) => { t.setAttribute('aria-selected', t === tab); $(t.dataset.tab).hidden = t !== tab; });
+    window.scrollTo(0, y);
   }));
   // "Valid until" starts as one year from today, and goes back to that after a key is made.
   const oneYear = () => { const d = new Date(); d.setFullYear(d.getFullYear() + 1); return d.toISOString().slice(0, 10); };

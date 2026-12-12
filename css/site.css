@@ -279,3 +279,8 @@ html[dir=rtl] .hp{left:auto;right:-9999px}
 .staffview h2,.staffview>.wrap>.sub,.staffview #admin>h3.gap{display:none}
 .staffview .who{margin-bottom:16px}
 .staffview .staffnav{top:80px}
+
+/* staff panel: the menu stays put when pages of different height are opened */
+.staffview .staffnav{position:static}
+.staffmain{min-height:640px;overflow-anchor:none}
+.staff{overflow-anchor:none}
