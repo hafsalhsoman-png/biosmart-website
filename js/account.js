@@ -33,7 +33,8 @@
     'Payment received. Your key is ready below.': 'تم استلام الدفع. مفتاحك جاهز في الأسفل.',
     'Payment received': 'تم استلام الدفع', 'Tell us which installation it is for, and your key is made at once.': 'أخبرنا بالتثبيت المقصود وسيُنشأ مفتاحك فورًا.',
     'Company': 'الشركة', 'Get my key': 'احصل على مفتاحي', 'Renew': 'تجديد', 'one-time': 'دفعة واحدة', 'Refunded': 'تم استرداد المبلغ',
-    'This key never ends. Paste it under Settings > License.': 'هذا المفتاح لا ينتهي. الصقه في Settings > License.',
+    'Permanent license': 'ترخيص دائم', 'This key never ends. Paste it under Settings > License.': 'هذا المفتاح لا ينتهي. الصقه في Settings > License.',
+    'Permanent license, paid. Install BioSMART 3.60.9 or newer, then paste the key under Settings > License. It activates by itself.': 'ترخيص دائم ومدفوع. ثبّت BioSMART 3.60.9 أو أحدث، ثم الصق المفتاح في Settings > License. يُفعَّل تلقائيًا.',
     'Sign in to your account': 'تسجيل الدخول إلى حسابك', 'Create your account': 'إنشاء حسابك', 'Verify your email': 'تأكيد بريدك الإلكتروني',
     'Reset your password': 'إعادة تعيين كلمة المرور', 'Choose a new password': 'اختر كلمة مرور جديدة',
     'Your BioSMART account': 'حسابك في BioSMART',
@@ -79,7 +80,11 @@
 
   const STATUS = { pending: 'Waiting for approval', issued: 'Key ready', rejected: 'Not approved', refunded: 'Refunded' };
 
+  // Requests that were bought online: their license is permanent, also while the first key still carries a date.
+  let bought = new Set();
+
   function card(request, forStaff) {
+    const permanent = bought.has(request.id);
     const box = el('div', { className: 'box req' },
       el('div', { className: 'reqhead' },
         el('b', { textContent: `${request.planName} · ${request.installationId}` }),
@@ -90,8 +95,8 @@
       const copy = el('button', { type: 'button', className: 'btn s', textContent: t('Copy key') });
       copy.onclick = async () => { await navigator.clipboard.writeText(request.key); copy.textContent = t('Copied'); };
       box.append(el('code', { className: 'key', textContent: request.key }),
-        el('p', { textContent: request.expires ? (AR ? `صالح حتى ${request.expires}. ` : `Valid until ${request.expires}. `) + t('Paste it under Settings > License.') : t('This key never ends. Paste it under Settings > License.') }), copy);
-      if (!forStaff && offers().includes(request.plan) && request.expires) {
+        el('p', { textContent: permanent ? t('Permanent license, paid. Install BioSMART 3.60.9 or newer, then paste the key under Settings > License. It activates by itself.') : request.expires ? (AR ? `صالح حتى ${request.expires}. ` : `Valid until ${request.expires}. `) + t('Paste it under Settings > License.') : t('This key never ends. Paste it under Settings > License.') }), copy);
+      if (!forStaff && offers().includes(request.plan) && request.expires && !permanent) {
         const renew = el('button', { type: 'button', className: 'btn s', textContent: t('Renew') });
         renew.style.marginInlineStart = '8px';
         renew.onclick = () => openBuy(request);
@@ -233,6 +238,7 @@
     $('signedIn').hidden = false;
     $('who').textContent = AR ? `تم تسجيل الدخول: ${me.user.name} (${me.user.email})` : `Signed in as ${me.user.name} (${me.user.email})`;
     $('who').dir = 'auto';
+    bought = new Set((me.orders ?? []).filter((o) => o.status === 'issued').map((o) => o.requestId));
     $('mine').replaceChildren(...(me.requests.length ? me.requests.map((r) => card(r, false)) : [el('p', { className: 'note', textContent: t('No requests yet.') })]));
     $('admin').hidden = !me.user.isAdmin;
     // The staff panel has a side menu and needs the full width; the customer view stays narrow.
