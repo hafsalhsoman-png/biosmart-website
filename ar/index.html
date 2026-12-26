@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://biosmart.zenoapp.bid/ar/index.html">
 <link rel="alternate" hreflang="en" href="https://biosmart.zenoapp.bid/">
 <link rel="alternate" hreflang="ar" href="https://biosmart.zenoapp.bid/ar/index.html">
-<link rel="stylesheet" href="../css/site.css?v=20">
+<link rel="stylesheet" href="../css/site.css?v=21">
 <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
 </head>
 <body>
@@ -125,11 +125,11 @@
   <p class="sub">اختر حسب عدد الأجهزة والموظفين.</p>
   <div class="plans">
     <div class="plan"><h3>Free</h3><div class="big">جهازان</div><p>حتى 200 موظف.<br>المفتاح صالح لمدة سنة.</p><a class="btn s" href="contact.html">احصل على مفتاح مجاني</a></div>
-    <div class="plan"><h3>Pro 5</h3><div class="big">5 أجهزة</div><p>حتى 500 موظف.</p><a class="btn s" href="contact.html">اسأل عن السعر</a></div>
-    <div class="plan hot"><h3>Pro 10</h3><div class="big">10 أجهزة</div><p>حتى 1,000 موظف.</p><a class="btn p" href="contact.html">اسأل عن السعر</a></div>
-    <div class="plan"><h3>Pro 20</h3><div class="big">20 جهازًا</div><p>حتى 2,000 موظف.</p><a class="btn s" href="contact.html">اسأل عن السعر</a></div>
-    <div class="plan"><h3>Pro 50</h3><div class="big">50 جهازًا</div><p>حتى 5,000 موظف.</p><a class="btn s" href="contact.html">اسأل عن السعر</a></div>
-    <div class="plan"><h3>Pro 100</h3><div class="big">100 جهاز</div><p>حتى 10,000 موظف.</p><a class="btn s" href="contact.html">اسأل عن السعر</a></div>
+    <div class="plan" data-plan="pro5"><h3>Pro 5</h3><div class="big">5 أجهزة</div><p>حتى 500 موظف.</p><a class="btn s" href="contact.html">اسأل عن السعر</a></div>
+    <div class="plan hot" data-plan="pro10"><h3>Pro 10</h3><div class="big">10 أجهزة</div><p>حتى 1,000 موظف.</p><a class="btn p" href="contact.html">اسأل عن السعر</a></div>
+    <div class="plan" data-plan="pro20"><h3>Pro 20</h3><div class="big">20 جهازًا</div><p>حتى 2,000 موظف.</p><a class="btn s" href="contact.html">اسأل عن السعر</a></div>
+    <div class="plan" data-plan="pro50"><h3>Pro 50</h3><div class="big">50 جهازًا</div><p>حتى 5,000 موظف.</p><a class="btn s" href="contact.html">اسأل عن السعر</a></div>
+    <div class="plan" data-plan="pro100"><h3>Pro 100</h3><div class="big">100 جهاز</div><p>حتى 10,000 موظف.</p><a class="btn s" href="contact.html">اسأل عن السعر</a></div>
   </div>
 </div></section>
 
@@ -183,6 +183,8 @@
     shots.forEach((shot, i) => { shot.hidden = i !== Number(tab.dataset.shot); });
   }));
 </script>
+<script src="../js/account-config.js?v=2"></script>
+<script src="../js/buy.js?v=1"></script>
 <script src="../js/download.js?v=2"></script>
 </body>
 </html>

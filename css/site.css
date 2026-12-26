@@ -284,3 +284,14 @@ html[dir=rtl] .hp{left:auto;right:-9999px}
 .staffview .staffnav{position:static}
 .staffmain{min-height:640px;overflow-anchor:none}
 .staff{overflow-anchor:none}
+
+/* buying online */
+.plan .price{color:var(--mut);font-size:14px;margin:-2px 0 8px}.plan .price b{font-size:22px;color:var(--g)}
+.paynote{text-align:center;margin-top:22px;color:var(--mut);font-size:14px}.paynote p{margin-top:10px}
+.paynote span{display:inline-block;border:1px solid var(--line);border-radius:7px;background:#fff;padding:3px 11px;margin:0 4px;font-size:13px;font-weight:600}
+#orderNote{margin-bottom:16px}#buyBox[hidden]{display:none}#buyBox form{margin-top:12px}
+.staffnav button[hidden]{display:none}
+
+/* medium widths: one line each, fewer links */
+.top .logo,.top nav .l,.top nav .btn{white-space:nowrap}.top .logo{flex:none}
+@media(max-width:1130px){.top nav .l:not(.keep){display:none}}

@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://biosmart.zenoapp.bid/account.html">
 <link rel="alternate" hreflang="en" href="https://biosmart.zenoapp.bid/account.html">
 <link rel="alternate" hreflang="ar" href="https://biosmart.zenoapp.bid/ar/account.html">
-<link rel="stylesheet" href="css/site.css?v=20">
+<link rel="stylesheet" href="css/site.css?v=21">
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 </head>
 <body>
@@ -84,6 +84,20 @@
   <p class="sub">Get your Free license key, ask for a Pro plan and find your keys again.</p>
   <div class="who"><span id="who"></span><button type="button" class="btn s" id="signOut">Sign out</button></div>
 
+    <div class="msg ok" id="orderNote" role="status" hidden></div>
+    <div id="unfinished"></div>
+    <div class="box" id="buyBox" hidden>
+      <h3>Buy a license</h3>
+      <p>Your key appears on this page as soon as the payment is confirmed.</p>
+      <form id="buyForm">
+        <label class="full">Plan<select name="plan"></select></label>
+        <label class="full">Installation ID *<input name="installationId" required placeholder="BSM-XXXX-XXXX" maxlength="13" autocomplete="off">
+          <small>In BioSMART open Settings &gt; License and copy the Installation ID.</small></label>
+        <label class="full">Company *<input name="company" required maxlength="120" autocomplete="organization"></label>
+        <div class="full"><button class="btn p" type="submit">Continue to payment</button><p class="note">You pay on the payment provider's secure page. We never see your card number.</p></div>
+      </form>
+    </div>
+
     <div class="box">
       <h3>New license request</h3>
       <form id="requestForm">
@@ -117,6 +131,7 @@
         <button type="button" role="tab" aria-selected="true" data-tab="tabRequests"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5 5h14l2 8v6H3v-6z"/></svg><span>Requests</span><em class="count" id="navWaiting" hidden></em></button>
         <button type="button" role="tab" aria-selected="false" data-tab="tabCreate"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg><span>Create key</span></button>
         <button type="button" role="tab" aria-selected="false" data-tab="tabKeys"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Keys issued</span></button>
+        <button type="button" role="tab" aria-selected="false" data-tab="tabOrders" id="navOrders" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.5 11h10L20 7H6"/></svg><span>Orders</span><em class="count" id="navOrdersCount" hidden></em></button>
         <span class="grp">People</span>
         <button type="button" role="tab" aria-selected="false" data-tab="tabCustomers"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5a3.5 3.5 0 010 7M18 14c2 .8 3 2.6 3 5"/></svg><span>Customers</span></button>
         <button type="button" role="tab" aria-selected="false" data-tab="tabDownloads"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Downloads</span></button>
@@ -150,6 +165,11 @@
         <div class="table"><table><thead><tr><th>Company</th><th>Installation ID</th><th>Plan</th><th>Valid until</th><th></th></tr></thead><tbody id="keyRows"></tbody></table></div>
       </div>
 
+      <div id="tabOrders" class="panel" hidden>
+        <div class="tools"><input id="searchOrders" placeholder="Search company, email, ID or order number"><button type="button" class="btn s" id="exportOrders">Export CSV</button></div>
+        <div class="table"><table><thead><tr><th>Paid</th><th>Company</th><th>Email</th><th>Plan</th><th>Amount</th><th>Status</th><th>Order</th></tr></thead><tbody id="orderRows"></tbody></table></div>
+      </div>
+
       <div id="tabCustomers" class="panel" hidden>
         <div class="tools"><input id="searchCustomers" placeholder="Search name or email"><button type="button" class="btn s" id="exportCustomers">Export CSV</button></div>
         <div class="table"><table><thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Company</th><th>Plans</th></tr></thead><tbody id="customerRows"></tbody></table></div>
@@ -176,8 +196,8 @@
     </div>
 </div></section>
 
-<script src="js/account-config.js"></script>
-<script src="js/account.js?v=14"></script>
+<script src="js/account-config.js?v=2"></script>
+<script src="js/account.js?v=15"></script>
 <script src="js/download.js?v=2"></script>
 </body>
 </html>

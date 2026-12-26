@@ -27,6 +27,11 @@
     'No requests yet.': 'لا توجد طلبات بعد.',
     'Your key is ready below.': 'مفتاحك جاهز في الأسفل.',
     'Request received. We will approve it and your key will appear here.': 'استلمنا طلبك. سنوافق عليه ويظهر مفتاحك هنا.',
+    'Thank you. We are waiting for the payment to be confirmed. Your key will appear here by itself.': 'شكرًا لك. ننتظر تأكيد الدفع، وسيظهر مفتاحك هنا تلقائيًا.',
+    'The payment is not confirmed yet. Your key will appear here once it is; you can close this page and come back.': 'لم يتأكد الدفع بعد. سيظهر مفتاحك هنا فور تأكيده، ويمكنك إغلاق الصفحة والعودة لاحقًا.',
+    'Payment received. Your key is ready below.': 'تم استلام الدفع. مفتاحك جاهز في الأسفل.',
+    'Payment received': 'تم استلام الدفع', 'Tell us which installation it is for, and your key is made at once.': 'أخبرنا بالتثبيت المقصود وسيُنشأ مفتاحك فورًا.',
+    'Company': 'الشركة', 'Get my key': 'احصل على مفتاحي', 'Renew': 'تجديد', 'per year': 'في السنة',
     'Sign in to your account': 'تسجيل الدخول إلى حسابك', 'Create your account': 'إنشاء حسابك', 'Verify your email': 'تأكيد بريدك الإلكتروني',
     'Reset your password': 'إعادة تعيين كلمة المرور', 'Choose a new password': 'اختر كلمة مرور جديدة',
     'Your BioSMART account': 'حسابك في BioSMART',
@@ -84,6 +89,12 @@
       copy.onclick = async () => { await navigator.clipboard.writeText(request.key); copy.textContent = t('Copied'); };
       box.append(el('code', { className: 'key', textContent: request.key }),
         el('p', { textContent: request.expires ? (AR ? `صالح حتى ${request.expires}. ` : `Valid until ${request.expires}. `) + t('Paste it under Settings > License.') : t('Paste it under Settings > License.') }), copy);
+      if (!forStaff && offers().includes(request.plan) && request.expires) {
+        const renew = el('button', { type: 'button', className: 'btn s', textContent: t('Renew') });
+        renew.style.marginInlineStart = '8px';
+        renew.onclick = () => openBuy(request);
+        box.append(renew);
+      }
     }
     if (forStaff && request.status === 'pending') {
       const key = el('textarea', { rows: 2, placeholder: 'Paste the key from the License Generator' });
@@ -98,6 +109,84 @@
       box.append(key, el('div', { className: 'cta' }, approve, reject));
     }
     return box;
+  }
+
+  // ---------------------------------------------------------------- buying online
+  // Everything here stays hidden until js/account-config.js has a price and a checkout link for a plan.
+
+  const PLAN_NAMES = { pro5: 'Pro 5', pro10: 'Pro 10', pro20: 'Pro 20', pro50: 'Pro 50', pro100: 'Pro 100' };
+  const sale = (plan) => config.sales?.plans?.[plan];
+  const offers = () => Object.keys(PLAN_NAMES).filter((plan) => sale(plan)?.price && /^https:\/\//.test(sale(plan).link || ''));
+  const ORDER = 'biosmart-order';
+
+  function openBuy({ plan, installationId, company }) {
+    const form = $('buyForm').elements;
+    if (offers().includes(plan)) form.plan.value = plan;
+    if (installationId) form.installationId.value = installationId;
+    if (company) form.company.value = company;
+    $('buyBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function setUpBuying() {
+    const select = $('buyForm').elements.plan;
+    if (select.options.length || !offers().length) return;
+    select.append(...offers().map((plan) => el('option', { value: plan, textContent: `${PLAN_NAMES[plan]} · ${sale(plan).price} ${t('per year')}` })));
+    $('buyBox').hidden = false;
+    const wanted = new URLSearchParams(location.search).get('buy');
+    if (offers().includes(wanted)) openBuy({ plan: wanted });
+  }
+
+  $('buyForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = event.target.querySelector('button');
+    button.disabled = true;
+    try {
+      showError('');
+      const data = Object.fromEntries(new FormData(event.target));
+      const { ref } = await api('/api/orders/start', data);
+      localStorage.setItem(ORDER, JSON.stringify({ ref, at: Date.now() }));
+      const values = { ref, email: JSON.parse(localStorage.getItem('biosmart-user') || '{}').email || '', company: data.company };
+      location.assign(sale(data.plan).link.replace(/\{(ref|email|company)\}/g, (_, name) => encodeURIComponent(values[name])));
+    } catch (err) {
+      showError(err.message);
+      button.disabled = false;
+    }
+  });
+
+  // Paid, but we do not know for which installation: ask once.
+  function unfinished(order) {
+    const id = el('input', { required: true, placeholder: 'BSM-XXXX-XXXX', maxLength: 13, name: 'installationId', autocomplete: 'off' });
+    const company = el('input', { required: true, maxLength: 120, name: 'company' });
+    const form = el('form', {}, el('label', {}, 'Installation ID *', id), el('label', {}, `${t('Company')} *`, company),
+      el('div', { className: 'full' }, el('button', { className: 'btn p', textContent: t('Get my key') })));
+    form.onsubmit = async (event) => {
+      event.preventDefault();
+      const button = form.querySelector('button');
+      button.disabled = true;
+      try { await api(`/api/orders/${order.id}/finish`, { installationId: id.value, company: company.value }); showError(''); await load(); } catch (err) { showError(err.message); button.disabled = false; }
+    };
+    return el('div', { className: 'box' }, el('h3', { textContent: `${t('Payment received')}: ${order.planName}` }),
+      el('p', { textContent: t('Tell us which installation it is for, and your key is made at once.') }), form);
+  }
+
+  // Back from the checkout (the provider sends buyers to account.html?paid=1): wait for the confirmation, up to two minutes.
+  let waitsLeft = 24;
+  function followOrder(orders) {
+    if (!new URLSearchParams(location.search).has('paid')) return;
+    let ref = null;
+    try { ref = JSON.parse(localStorage.getItem(ORDER) || 'null')?.ref; } catch { /* nothing saved */ }
+    const order = orders.find((o) => ref && o.ref === ref);
+    const done = order?.status === 'issued';
+    $('orderNote').hidden = false;
+    if (done) {
+      $('orderNote').textContent = t('Payment received. Your key is ready below.');
+      localStorage.removeItem(ORDER);
+      history.replaceState(null, '', location.pathname);
+      return;
+    }
+    waitsLeft -= 1;
+    $('orderNote').textContent = t(waitsLeft > 0 ? 'Thank you. We are waiting for the payment to be confirmed. Your key will appear here by itself.' : 'The payment is not confirmed yet. Your key will appear here once it is; you can close this page and come back.');
+    if (waitsLeft > 0) setTimeout(() => { if (token) load().catch(() => {}); }, 5000);
   }
 
   async function load() {
@@ -119,18 +208,23 @@
     own.forEach((node) => { node.style.display = me.user.isAdmin ? 'none' : ''; });
     document.querySelector('#signedIn h2').textContent = me.user.isAdmin ? 'BioSMART staff' : t('Your BioSMART account');
     document.querySelector('#signedIn .sub').textContent = me.user.isAdmin ? 'Approve requests, create license keys and see your customers.' : t('Get your Free license key, ask for a Pro plan and find your keys again.');
-    if (me.user.isAdmin) await loadStaff(me.canSign);
+    if (me.user.isAdmin) { $('buyBox').hidden = true; $('unfinished').replaceChildren(); await loadStaff(me.canSign); return; }
+    const orders = me.orders ?? [];
+    setUpBuying();
+    // Not redrawn while someone is typing in it.
+    if (!$('unfinished').contains(document.activeElement)) $('unfinished').replaceChildren(...orders.filter((o) => o.status === 'needs_id').map(unfinished));
+    followOrder(orders);
   }
 
   // ---------------------------------------------------------------- staff panel
 
-  let staff = { requests: [], customers: [], downloads: [] };
+  let staff = { requests: [], customers: [], downloads: [], orders: [] };
   const endsIn = (r) => (r.expires ? Math.round((Date.parse(r.expires) - Date.now()) / 86400000) : null);
 
   async function loadStaff(canSign) {
     // The downloads list needs the newest service; if it is not there yet, the rest of the panel still works.
-    const [all, people, saved] = await Promise.all([api('/api/admin/requests'), api('/api/admin/customers'), api('/api/admin/downloads').catch(() => ({ downloads: [] }))]);
-    staff = { requests: all.requests, customers: people.customers, downloads: saved.downloads };
+    const [all, people, saved, sold] = await Promise.all([api('/api/admin/requests'), api('/api/admin/customers'), api('/api/admin/downloads').catch(() => ({ downloads: [] })), api('/api/admin/orders').catch(() => ({ orders: [] }))]);
+    staff = { requests: all.requests, customers: people.customers, downloads: saved.downloads, orders: sold.orders };
     document.querySelectorAll('.signs').forEach((n) => { n.hidden = !canSign; });
     document.querySelectorAll('.pastes').forEach((n) => { n.hidden = canSign; });
     $('keyForm').elements.key.required = !canSign;
@@ -147,7 +241,13 @@
     const waiting = staff.requests.filter((r) => r.status === 'pending').length;
     $('navWaiting').textContent = waiting;
     $('navWaiting').hidden = waiting === 0;
+    // Orders appears in the menu once you sell online. The badge counts paid orders that still have no key.
+    $('navOrders').hidden = !offers().length && !staff.orders.length;
+    const stuck = staff.orders.filter((o) => o.status === 'paid' || o.status === 'needs_id').length;
+    $('navOrdersCount').textContent = stuck;
+    $('navOrdersCount').hidden = stuck === 0;
     drawKeys();
+    drawOrders();
     drawCustomers();
     drawDownloads();
     drawResets();
@@ -170,6 +270,13 @@
       return [r.company, r.installationId, r.planName, r.expires ?? 'Never', copy];
     });
   }
+  const ORDER_STATUS = { paid: 'Paid, no key yet', needs_id: 'Needs Installation ID', issued: 'Key given', refunded: 'Refunded' };
+  const money = (o) => { if (o.amount === null || !o.currency) return ''; try { const f = new Intl.NumberFormat('en', { style: 'currency', currency: o.currency }); return f.format(o.amount / 10 ** f.resolvedOptions().maximumFractionDigits); } catch { return `${o.amount} ${o.currency}`; } };
+  const shownOrders = () => staff.orders.filter((o) => matches($('searchOrders').value, o.company, o.email, o.installationId, o.providerId));
+  function drawOrders() {
+    rows('orderRows', shownOrders(), (o) => [(o.paidAt ?? o.createdAt).slice(0, 10), o.company || '-', o.email || '-', o.planName, money(o),
+      el('span', { className: `badge ${{ issued: 'issued', refunded: 'rejected' }[o.status] ?? ''}`, textContent: ORDER_STATUS[o.status] ?? o.status }), `${o.provider} ${o.providerId}`]);
+  }
   const shownDownloads = () => staff.downloads.filter((d) => matches($('searchDownloads').value, d.name, d.company, d.email, d.phone));
   function drawDownloads() {
     rows('downloadRows', shownDownloads(), (d) => [d.at.slice(0, 16).replace('T', ' '), d.name, d.company, d.email, d.phone, d.language === 'ar' ? 'Arabic' : 'English']);
@@ -190,6 +297,9 @@
   $('searchKeys').oninput = drawKeys;
   $('expiring').onchange = drawKeys;
   $('searchCustomers').oninput = drawCustomers;
+  $('searchOrders').oninput = drawOrders;
+  $('exportOrders').onclick = () => exportCsv('biosmart-orders.csv', ['Paid', 'Company', 'Email', 'Installation ID', 'Plan', 'Amount', 'Status', 'Key ends', 'Provider', 'Order'],
+    shownOrders().map((o) => [o.paidAt, o.company, o.email, o.installationId, o.planName, money(o), ORDER_STATUS[o.status] ?? o.status, o.expires, o.provider, o.providerId]));
   $('searchDownloads').oninput = drawDownloads;
 
   // Password reset: a customer's challenge code in, a signed reset code out.
