@@ -1,4 +1,4 @@
-// Turns "Ask for price" into a price and a Buy button, but only for plans that have both a price and a checkout link
+// Turns "Ask for price" into a price and a Buy button, but only for plans that have both a price and a Paddle price ID
 // in js/account-config.js. Until then the plans look exactly as before.
 (() => {
   const sales = (window.BIOSMART_ACCOUNT || {}).sales || {};
@@ -8,8 +8,8 @@
   try { staff = Number(localStorage.getItem('biosmart-token-exp')) > Date.now() && JSON.parse(localStorage.getItem('biosmart-user') || '{}').isAdmin === true; } catch { staff = false; }
   let any = false;
   document.querySelectorAll('.plan[data-plan]').forEach((card) => {
-    const offer = (sales.plans || {})[card.dataset.plan];
-    if (!offer || !offer.price || !/^https:\/\//.test(offer.link || '')) return;
+    const offer = window.BIOSMART_OFFER(card.dataset.plan);
+    if (!offer) return;
     any = true;
     const price = document.createElement('div');
     price.className = 'price';

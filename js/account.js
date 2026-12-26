@@ -29,6 +29,7 @@
     'Request received. We will approve it and your key will appear here.': 'استلمنا طلبك. سنوافق عليه ويظهر مفتاحك هنا.',
     'Thank you. We are waiting for the payment to be confirmed. Your key will appear here by itself.': 'شكرًا لك. ننتظر تأكيد الدفع، وسيظهر مفتاحك هنا تلقائيًا.',
     'The payment is not confirmed yet. Your key will appear here once it is; you can close this page and come back.': 'لم يتأكد الدفع بعد. سيظهر مفتاحك هنا فور تأكيده، ويمكنك إغلاق الصفحة والعودة لاحقًا.',
+    'The payment page could not load. Check your internet connection and try again.': 'تعذّر تحميل صفحة الدفع. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.',
     'Payment received. Your key is ready below.': 'تم استلام الدفع. مفتاحك جاهز في الأسفل.',
     'Payment received': 'تم استلام الدفع', 'Tell us which installation it is for, and your key is made at once.': 'أخبرنا بالتثبيت المقصود وسيُنشأ مفتاحك فورًا.',
     'Company': 'الشركة', 'Get my key': 'احصل على مفتاحي', 'Renew': 'تجديد', 'per year': 'في السنة',
@@ -112,11 +113,11 @@
   }
 
   // ---------------------------------------------------------------- buying online
-  // Everything here stays hidden until js/account-config.js has a price and a checkout link for a plan.
+  // Everything here stays hidden until js/account-config.js has Paddle's token and a price for a plan.
 
   const PLAN_NAMES = { pro5: 'Pro 5', pro10: 'Pro 10', pro20: 'Pro 20', pro50: 'Pro 50', pro100: 'Pro 100' };
-  const sale = (plan) => config.sales?.plans?.[plan];
-  const offers = () => Object.keys(PLAN_NAMES).filter((plan) => sale(plan)?.price && /^https:\/\//.test(sale(plan).link || ''));
+  const sale = (plan) => window.BIOSMART_OFFER(plan);
+  const offers = () => Object.keys(PLAN_NAMES).filter((plan) => sale(plan));
   const ORDER = 'biosmart-order';
 
   function openBuy({ plan, installationId, company }) {
@@ -136,6 +137,21 @@
     if (offers().includes(wanted)) openBuy({ plan: wanted });
   }
 
+  // Paddle's own checkout, loaded only when someone buys. It opens over this page; card details go straight to Paddle.
+  let paddle = null;
+  const loadPaddle = () => (paddle ??= new Promise((resolve, reject) => {
+    const script = el('script', { src: 'https://cdn.paddle.com/paddle/v2/paddle.js' });
+    script.onload = () => {
+      if (config.sales.paddleToken.startsWith('test_')) window.Paddle.Environment.set('sandbox');
+      window.Paddle.Initialize({ token: config.sales.paddleToken });
+      resolve(window.Paddle);
+    };
+    script.onerror = () => { paddle = null; script.remove(); reject(new Error(t('The payment page could not load. Check your internet connection and try again.'))); };
+    document.head.append(script);
+  }));
+  // Links in Paddle's own emails open this page with _ptxn; loading Paddle is enough to show that payment.
+  if (config.sales?.paddleToken && new URLSearchParams(location.search).has('_ptxn')) loadPaddle().catch((err) => showError(err.message));
+
   $('buyForm').addEventListener('submit', async (event) => {
     event.preventDefault();
     const button = event.target.querySelector('button');
@@ -143,14 +159,19 @@
     try {
       showError('');
       const data = Object.fromEntries(new FormData(event.target));
+      const checkout = (await loadPaddle()).Checkout;
       const { ref } = await api('/api/orders/start', data);
       localStorage.setItem(ORDER, JSON.stringify({ ref, at: Date.now() }));
-      const values = { ref, email: JSON.parse(localStorage.getItem('biosmart-user') || '{}').email || '', company: data.company };
-      location.assign(sale(data.plan).link.replace(/\{(ref|email|company)\}/g, (_, name) => encodeURIComponent(values[name])));
+      checkout.open({
+        items: [{ priceId: sale(data.plan).priceId, quantity: 1 }],
+        customer: { email: JSON.parse(localStorage.getItem('biosmart-user')).email },
+        customData: { ref },
+        settings: { displayMode: 'overlay', locale: AR ? 'ar' : 'en', successUrl: `${location.origin}${location.pathname}?paid=1` },
+      });
     } catch (err) {
       showError(err.message);
-      button.disabled = false;
     }
+    button.disabled = false;
   });
 
   // Paid, but we do not know for which installation: ask once.
@@ -169,7 +190,7 @@
       el('p', { textContent: t('Tell us which installation it is for, and your key is made at once.') }), form);
   }
 
-  // Back from the checkout (the provider sends buyers to account.html?paid=1): wait for the confirmation, up to two minutes.
+  // Back from the checkout (Paddle sends buyers to account.html?paid=1): wait for the confirmation, up to two minutes.
   let waitsLeft = 24;
   function followOrder(orders) {
     if (!new URLSearchParams(location.search).has('paid')) return;
