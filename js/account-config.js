@@ -3,6 +3,8 @@ window.BIOSMART_ACCOUNT = {
   googleClientId: '430453116777-b3j0n2la15ko8a4uoln17tshigu09lu7.apps.googleusercontent.com',   // ends with .apps.googleusercontent.com
   api: 'https://biosmart-accounts.hafsalhs.workers.dev',
   notifyKey: 'sf_h8gc02d78g0d3i6ccmjjk139', // StaticForms: emails you when a request arrives
+  // Live chat for Pro customers, answered in the Zeno dashboard. The service gives out the site code (CHAT_SITE).
+  chatApi: 'https://api.zenoapp.bid/api/chat/v1',
   // Selling online with Paddle. Plans show "Buy" only when paddleToken is a live_ token and the plan has a price ID;
   // until then they show "Request", and staff approve by hand. The prices are also written in index.html and account.html.
   sales: {

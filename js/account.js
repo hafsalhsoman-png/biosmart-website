@@ -76,7 +76,11 @@
     forget();
     $('signedIn').hidden = true;
     $('signedOut').hidden = false;
+    portal.signedOut();
   }
+
+  // The customer's page (side menu, support, chat) lives in portal.js.
+  const portal = window.BIOSMART_PORTAL({ $, el, api, showError, config, reload: () => load(), newToken: (value) => { token = value; remember(value); } });
 
   const STATUS = { pending: 'Waiting for approval', issued: 'Key ready', rejected: 'Not approved', refunded: 'Refunded' };
 
@@ -131,14 +135,14 @@
     if (offers().includes(plan)) form.plan.value = plan;
     if (installationId) form.installationId.value = installationId;
     if (company) form.company.value = company;
-    $('buyBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    portal.open('get');
   }
 
   function setUpBuying() {
     const select = $('buyForm').elements.plan;
     // From a plan on the home page while it is not sold online: the request form opens with that plan.
     const requested = new URLSearchParams(location.search).get('plan');
-    if (PLAN_NAMES[requested] && !setUpBuying.done) { $('requestForm').elements.plan.value = requested; $('requestForm').scrollIntoView({ block: 'center' }); }
+    if (PLAN_NAMES[requested] && !setUpBuying.done) { $('requestForm').elements.plan.value = requested; }
     setUpBuying.done = true;
     if (select.options.length || !offers().length) return;
     select.append(...offers().map((plan) => el('option', { value: plan, textContent: `${PLAN_NAMES[plan]} · ${sale(plan).price} ${t('one-time')}` })));
@@ -240,21 +244,17 @@
     $('who').dir = 'auto';
     bought = new Set((me.orders ?? []).filter((o) => o.status === 'issued').map((o) => o.requestId));
     $('mine').replaceChildren(...(me.requests.length ? me.requests.map((r) => card(r, false)) : [el('p', { className: 'note', textContent: t('No requests yet.') })]));
+    // Staff get the staff panel, everyone else the customer page. Both have their own side menu.
     $('admin').hidden = !me.user.isAdmin;
-    // The staff panel has a side menu and needs the full width; the customer view stays narrow.
-    document.querySelector('#signedIn .wrap').classList.toggle('narrow', !me.user.isAdmin);
-    $('signedIn').classList.toggle('staffview', me.user.isAdmin);
-    // Staff work in the panel; the request form and "my keys" are for customers.
-    const own = [$('requestForm').closest('.box'), $('mine'), $('mine').previousElementSibling];
-    own.forEach((node) => { node.style.display = me.user.isAdmin ? 'none' : ''; });
-    document.querySelector('#signedIn h2').textContent = me.user.isAdmin ? 'BioSMART staff' : t('Your BioSMART account');
-    document.querySelector('#signedIn .sub').textContent = me.user.isAdmin ? 'Approve requests, create license keys and see your customers.' : t('Get your Free license key, ask for a Pro plan and find your keys again.');
-    if (me.user.isAdmin) { $('buyBox').hidden = true; $('unfinished').replaceChildren(); await loadStaff(me.canSign); openCreate(); return; }
+    $('customer').hidden = me.user.isAdmin;
+    document.querySelector('#signedIn .who').hidden = !me.user.isAdmin;
+    if (me.user.isAdmin) { await loadStaff(me.canSign); openCreate(); return; }
     const orders = me.orders ?? [];
     setUpBuying();
     // Not redrawn while someone is typing in it.
     if (!$('unfinished').contains(document.activeElement)) $('unfinished').replaceChildren(...orders.filter((o) => o.status === 'needs_id').map(unfinished));
     followOrder(orders);
+    portal.draw(me);
   }
 
   // ---------------------------------------------------------------- staff panel
@@ -292,15 +292,16 @@
     drawCustomers();
     drawDownloads();
     drawResets();
+    portal.drawStaffIssues();
   }
 
   const matches = (query, ...values) => values.join(' ').toLowerCase().includes(query.trim().toLowerCase());
   const shownKeys = () => staff.requests.filter((r) => r.status === 'issued'
     && matches($('searchKeys').value, r.company, r.installationId, r.email, r.note)
     && (!$('expiring').checked || (endsIn(r) !== null && endsIn(r) <= 60)));
-  const shownCustomers = () => staff.customers.filter((c) => matches($('searchCustomers').value, c.name, c.email)).map((c) => {
+  const shownCustomers = () => staff.customers.filter((c) => matches($('searchCustomers').value, c.name, c.email, c.company, c.phone)).map((c) => {
     const own = staff.requests.filter((r) => r.email === c.email);
-    return { ...c, company: [...new Set(own.map((r) => r.company))].join(', '), plans: own.filter((r) => r.status === 'issued').map((r) => r.planName).join(', ') };
+    return { ...c, company: [...new Set([c.company, ...own.map((r) => r.company)].filter(Boolean))].join(', '), plans: own.filter((r) => r.status === 'issued').map((r) => r.planName).join(', ') };
   });
   const rows = (id, list, cells) => $(id).replaceChildren(...list.map((item) => el('tr', {}, ...cells(item).map((c) => el('td', {}, c)))));
 
@@ -323,7 +324,7 @@
     rows('downloadRows', shownDownloads(), (d) => [d.at.slice(0, 16).replace('T', ' '), d.name, d.company, d.email, d.phone, d.language === 'ar' ? 'Arabic' : 'English']);
   }
   function drawCustomers() {
-    rows('customerRows', shownCustomers(), (c) => [c.name, c.email, c.joined.slice(0, 10), c.company, c.plans]);
+    rows('customerRows', shownCustomers(), (c) => [c.name, c.email, c.phone ?? '', c.country ?? '', c.joined.slice(0, 10), c.company, c.plans]);
   }
 
   function exportCsv(name, header, list) {
@@ -389,8 +390,8 @@ On the BioSMART sign-in page choose "Forgot password?", then "Ask BioSMART suppo
     shownDownloads().map((d) => [d.at, d.name, d.company, d.email, d.phone, d.language === 'ar' ? 'Arabic' : 'English']));
   $('exportKeys').onclick = () => exportCsv('biosmart-keys.csv', ['Company', 'Installation ID', 'Plan', 'Valid until', 'Email', 'Phone', 'Note', 'Key'],
     shownKeys().map((r) => [r.company, r.installationId, r.planName, r.expires ?? 'Never', r.email, r.phone, r.note, r.key]));
-  $('exportCustomers').onclick = () => exportCsv('biosmart-customers.csv', ['Name', 'Email', 'Joined', 'Company', 'Plans'],
-    shownCustomers().map((c) => [c.name, c.email, c.joined.slice(0, 10), c.company, c.plans]));
+  $('exportCustomers').onclick = () => exportCsv('biosmart-customers.csv', ['Name', 'Email', 'Phone', 'Country', 'Joined', 'Company', 'Plans'],
+    shownCustomers().map((c) => [c.name, c.email, c.phone, c.country, c.joined.slice(0, 10), c.company, c.plans]));
   document.querySelectorAll('[data-tab]').forEach((tab) => tab.addEventListener('click', () => {
     // Pages differ in height; keep the view where it was so the menu does not jump.
     const y = window.scrollY;
@@ -489,6 +490,7 @@ On the BioSMART sign-in page choose "Forgot password?", then "Ask BioSMART suppo
       $('sent').textContent = request.status === 'issued' ? t('Your key is ready below.') : t('Request received. We will approve it and your key will appear here.');
       $('sent').hidden = false;
       form.reset();
+      if (request.status === 'issued') portal.open('licenses');
       if (request.status === 'pending' && config.notifyKey) {
         // An email to the vendor; the request is saved even if this fails.
         fetch('https://api.staticforms.xyz/submit', {

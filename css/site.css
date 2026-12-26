@@ -275,13 +275,13 @@ html[dir=rtl] .hp{left:auto;right:-9999px}
 @media(max-width:860px){.staffnav .grp{display:none}nav.staffnav{padding:8px}}
 
 /* staff view: no big title, so the panel starts right under the header */
-.staffview{padding:22px 0 48px}
-.staffview h2,.staffview>.wrap>.sub,.staffview #admin>h3.gap{display:none}
-.staffview .who{margin-bottom:16px}
-.staffview .staffnav{top:80px}
+.account{padding:22px 0 56px}
+.account h2,.account>.wrap>.sub,#admin>h3.gap{display:none}
+.account .who{margin-bottom:16px}
+.staffnav{top:80px}
 
 /* staff panel: the menu stays put when pages of different height are opened */
-.staffview .staffnav{position:static}
+.staffnav{position:static}
 .staffmain{min-height:640px;overflow-anchor:none}
 .staff{overflow-anchor:none}
 
@@ -297,3 +297,50 @@ html[dir=rtl] .hp{left:auto;right:-9999px}
 @media(max-width:1130px){.top nav .l:not(.keep){display:none}}
 .badge.refunded{background:#fdecec;color:#a11}
 .testnote{position:fixed;inset:auto 0 0;z-index:30;background:#8a5a00;color:#fff;text-align:center;padding:9px 16px;font-size:14px;font-weight:600}.testnote a{text-decoration:underline}
+
+/* customer page: dark side menu, one white area beside it */
+.portal{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:660px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 24px 60px -40px #16260a80}
+.portal[hidden],.ppage[hidden],.who[hidden]{display:none}
+.pside{background:#16260a;color:#eaf3de;padding:20px 14px;display:flex;flex-direction:column}
+.pside button{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:11px;background:transparent;color:#eaf3de;font:500 15px/1.35 inherit;font-family:inherit;text-align:start;padding:12px;margin-bottom:3px;cursor:pointer}
+.pside .ic{display:flex;color:#97c459}
+.pside button:hover{background:#27500a;color:#fff}
+.pside button:focus-visible{outline:2px solid #97c459;outline-offset:-2px}
+.pside button[aria-current]{background:#3b6d11;color:#fff;font-weight:700}.pside button[aria-current] .ic{color:#fff}
+.pside em{margin-inline-start:auto;font-style:normal;font-size:12px;font-weight:700;background:#97c459;color:#173404;border-radius:99px;padding:0 9px}
+.pfoot{margin-top:auto;border-top:1px solid #3b6d11;padding-top:14px}
+.pwho{padding:0 12px 10px;overflow:hidden}.pwho b,.pwho small{display:block;overflow:hidden;text-overflow:ellipsis}.pwho b{color:#fff}.pwho small{color:#c0dd97;margin-top:2px;text-align:start}
+.pmain{padding:26px 28px;min-width:0;background:var(--bg)}
+.ptitle{font-size:23px;margin-bottom:16px}
+.pmain .box{border-radius:16px}.pmain h4{font-size:17px;margin-bottom:4px}
+.plic{background:linear-gradient(140deg,#16260a,#3b6d11);color:#fff;border-radius:18px;padding:24px 26px;margin-bottom:16px}
+.plic strong{display:block;font-size:26px;line-height:1.25}.plic p{color:#dcebc8;margin-top:3px}
+.ptop,.prow,.phead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.prow{border-top:1px solid #ffffff33;margin-top:20px;padding-top:14px;font-size:14px;color:#eaf3de}
+.ppill{background:#97c459;color:#173404;font-size:13px;font-weight:700;border-radius:99px;padding:5px 14px}
+.plight{background:#fff;color:#27500a;border:0;border-radius:10px;padding:11px 20px;font:700 15px inherit;font-family:inherit;cursor:pointer}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pgrid p{margin-bottom:16px}
+.pissue{display:block;width:100%;text-align:start;font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button.box.pissue{background:#fff;border:1px solid var(--line);padding:20px 24px}
+.phead b{font-size:16px;min-width:0;overflow-wrap:anywhere}.phead small,.pissue>small{margin:0;color:var(--mut)}
+.psteps{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+.psteps span{border-top:4px solid #dfe5d8;padding-top:6px;font-size:13px;color:var(--mut)}.psteps .done{border-color:#5a9a1f;color:var(--ink);font-weight:600}
+.ptalk{display:flex;flex-direction:column;gap:9px;margin:16px 0}
+.pm{max-width:82%;border-radius:16px;padding:10px 14px;background:#eef2ea;align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}
+.pm.me{align-self:flex-end;background:#3b6d11;color:#fff}.pm small{font-size:11.5px;margin-top:3px;color:var(--mut)}.pm.me small{color:#dcebc8}.pm small:empty{display:none}
+.pchat{display:flex;flex-direction:column}.pchat .ptalk{height:380px;overflow-y:auto;margin:12px 0;overscroll-behavior:contain}
+.pchat>p{margin-bottom:14px}.pstate{font-size:14px!important;margin:0!important}.pstate.on:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#5a9a1f;margin-inline-end:7px}
+.pwrite{display:flex;gap:10px;align-items:flex-end}.pwrite textarea{margin:0;resize:none}
+.pstep{display:flex;gap:16px}.pstep .n{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff}.pstep p{margin-bottom:12px}
+@media(max-width:860px){
+  .portal{grid-template-columns:minmax(0,1fr);min-height:0;border-radius:16px}
+  .pside{padding:10px;flex-direction:row;align-items:center;overflow-x:auto;gap:4px}.pmenu,.pfoot{display:flex;gap:4px}.pfoot{border:0;padding:0;margin:0}.pwho{display:none}
+  .pside button{width:auto;white-space:nowrap;margin:0;padding:10px 13px;font-size:14px}
+  .pmain{padding:18px 14px}.pgrid{grid-template-columns:1fr;gap:0}.plic{padding:20px}.pchat .ptalk{height:320px}
+}
+.pside{scrollbar-width:none}.pside::-webkit-scrollbar{display:none}
+html[dir=rtl] .pwho b,html[dir=rtl] .pwho small{text-align:right}
+.ppay .phead+.phead{margin-top:4px;align-items:center}.ppay dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:14px}.ppay dt{color:var(--mut)}.ppay dd{overflow-wrap:anywhere}html[dir=rtl] .ppay dd{text-align:right}
+.pside button.pwho{display:block;padding:10px 12px;margin-bottom:4px}
+form.box[hidden]{display:none}input:disabled{background:#f1f3ee;color:var(--mut)}
+@media(max-width:860px){.pside button.pwho{display:none}}
