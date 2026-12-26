@@ -32,7 +32,8 @@
     'The payment page could not load. Check your internet connection and try again.': 'تعذّر تحميل صفحة الدفع. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.',
     'Payment received. Your key is ready below.': 'تم استلام الدفع. مفتاحك جاهز في الأسفل.',
     'Payment received': 'تم استلام الدفع', 'Tell us which installation it is for, and your key is made at once.': 'أخبرنا بالتثبيت المقصود وسيُنشأ مفتاحك فورًا.',
-    'Company': 'الشركة', 'Get my key': 'احصل على مفتاحي', 'Renew': 'تجديد', 'per year': 'في السنة',
+    'Company': 'الشركة', 'Get my key': 'احصل على مفتاحي', 'Renew': 'تجديد', 'one-time': 'دفعة واحدة', 'Refunded': 'تم استرداد المبلغ',
+    'This key never ends. Paste it under Settings > License.': 'هذا المفتاح لا ينتهي. الصقه في Settings > License.',
     'Sign in to your account': 'تسجيل الدخول إلى حسابك', 'Create your account': 'إنشاء حسابك', 'Verify your email': 'تأكيد بريدك الإلكتروني',
     'Reset your password': 'إعادة تعيين كلمة المرور', 'Choose a new password': 'اختر كلمة مرور جديدة',
     'Your BioSMART account': 'حسابك في BioSMART',
@@ -76,7 +77,7 @@
     $('signedOut').hidden = false;
   }
 
-  const STATUS = { pending: 'Waiting for approval', issued: 'Key ready', rejected: 'Not approved' };
+  const STATUS = { pending: 'Waiting for approval', issued: 'Key ready', rejected: 'Not approved', refunded: 'Refunded' };
 
   function card(request, forStaff) {
     const box = el('div', { className: 'box req' },
@@ -89,7 +90,7 @@
       const copy = el('button', { type: 'button', className: 'btn s', textContent: t('Copy key') });
       copy.onclick = async () => { await navigator.clipboard.writeText(request.key); copy.textContent = t('Copied'); };
       box.append(el('code', { className: 'key', textContent: request.key }),
-        el('p', { textContent: request.expires ? (AR ? `صالح حتى ${request.expires}. ` : `Valid until ${request.expires}. `) + t('Paste it under Settings > License.') : t('Paste it under Settings > License.') }), copy);
+        el('p', { textContent: request.expires ? (AR ? `صالح حتى ${request.expires}. ` : `Valid until ${request.expires}. `) + t('Paste it under Settings > License.') : t('This key never ends. Paste it under Settings > License.') }), copy);
       if (!forStaff && offers().includes(request.plan) && request.expires) {
         const renew = el('button', { type: 'button', className: 'btn s', textContent: t('Renew') });
         renew.style.marginInlineStart = '8px';
@@ -130,8 +131,12 @@
 
   function setUpBuying() {
     const select = $('buyForm').elements.plan;
+    // From a plan on the home page while it is not sold online: the request form opens with that plan.
+    const requested = new URLSearchParams(location.search).get('plan');
+    if (PLAN_NAMES[requested] && !setUpBuying.done) { $('requestForm').elements.plan.value = requested; $('requestForm').scrollIntoView({ block: 'center' }); }
+    setUpBuying.done = true;
     if (select.options.length || !offers().length) return;
-    select.append(...offers().map((plan) => el('option', { value: plan, textContent: `${PLAN_NAMES[plan]} · ${sale(plan).price} ${t('per year')}` })));
+    select.append(...offers().map((plan) => el('option', { value: plan, textContent: `${PLAN_NAMES[plan]} · ${sale(plan).price} ${t('one-time')}` })));
     $('buyBox').hidden = false;
     const wanted = new URLSearchParams(location.search).get('buy');
     if (offers().includes(wanted)) openBuy({ plan: wanted });
@@ -212,7 +217,7 @@
 
   // Staff arriving from a plan on the home page: Create key opens with that plan chosen. No payment is involved.
   function openCreate() {
-    const plan = new URLSearchParams(location.search).get('create') ?? new URLSearchParams(location.search).get('buy');
+    const plan = new URLSearchParams(location.search).get('create') ?? new URLSearchParams(location.search).get('buy') ?? new URLSearchParams(location.search).get('plan');
     if (!PLAN_NAMES[plan]) return;
     document.querySelector('[data-tab=tabCreate]').click();
     $('keyForm').elements.plan.value = plan;

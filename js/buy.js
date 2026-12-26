@@ -1,5 +1,4 @@
-// Turns "Ask for price" into a price and a Buy button, but only for plans that have both a price and a Paddle price ID
-// in js/account-config.js. Until then the plans look exactly as before.
+// Turns "Request" into "Buy" on the plans that can be bought online (see js/account-config.js).
 (() => {
   const sales = (window.BIOSMART_ACCOUNT || {}).sales || {};
   const arabic = document.documentElement.lang === 'ar';
@@ -11,13 +10,6 @@
     const offer = window.BIOSMART_OFFER(card.dataset.plan);
     if (!offer) return;
     any = true;
-    const price = document.createElement('div');
-    price.className = 'price';
-    const amount = document.createElement('b');
-    amount.dir = 'ltr';
-    amount.textContent = offer.price;
-    price.append(amount, arabic ? ' في السنة' : ' per year');
-    card.querySelector('.big').after(price);
     const button = card.querySelector('a.btn');
     button.textContent = staff ? (arabic ? 'إنشاء مفتاح' : 'Create key') : (arabic ? 'اشترِ' : 'Buy');
     button.className = 'btn p';
