@@ -20,7 +20,7 @@ window.BIOSMART_ACCOUNT = {
   // own database and a throwaway signing key, and Paddle's sandbox. Keys made there do not work in BioSMART.
   test: {
     api: 'https://biosmart-accounts-test.hafsalhs.workers.dev',
-    paddleToken: '', // a test_ token
+    paddleToken: 'test_355e8939b951bca698434b2599c', // Paddle sandbox, public
     priceIds: {
       pro5: 'pri_01masx046hzp03804vcfb82gjw',
       pro10: 'pri_01masx8x6zhkxb8p01st5wyyhr',
