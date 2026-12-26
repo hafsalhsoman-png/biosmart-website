@@ -189,6 +189,15 @@
     if (waitsLeft > 0) setTimeout(() => { if (token) load().catch(() => {}); }, 5000);
   }
 
+  // Staff arriving from a plan on the home page: Create key opens with that plan chosen. No payment is involved.
+  function openCreate() {
+    const plan = new URLSearchParams(location.search).get('create') ?? new URLSearchParams(location.search).get('buy');
+    if (!PLAN_NAMES[plan]) return;
+    document.querySelector('[data-tab=tabCreate]').click();
+    $('keyForm').elements.plan.value = plan;
+    history.replaceState(null, '', location.pathname);
+  }
+
   async function load() {
     const me = await api('/api/me');
     // Remembered for this tab, so the other pages can say who is signed in.
@@ -208,7 +217,7 @@
     own.forEach((node) => { node.style.display = me.user.isAdmin ? 'none' : ''; });
     document.querySelector('#signedIn h2').textContent = me.user.isAdmin ? 'BioSMART staff' : t('Your BioSMART account');
     document.querySelector('#signedIn .sub').textContent = me.user.isAdmin ? 'Approve requests, create license keys and see your customers.' : t('Get your Free license key, ask for a Pro plan and find your keys again.');
-    if (me.user.isAdmin) { $('buyBox').hidden = true; $('unfinished').replaceChildren(); await loadStaff(me.canSign); return; }
+    if (me.user.isAdmin) { $('buyBox').hidden = true; $('unfinished').replaceChildren(); await loadStaff(me.canSign); openCreate(); return; }
     const orders = me.orders ?? [];
     setUpBuying();
     // Not redrawn while someone is typing in it.
